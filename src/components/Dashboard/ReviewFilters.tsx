@@ -103,17 +103,21 @@ const ReviewFilters: React.FC = () => {
           
           <div className="review-filters__actions">
             <button
+              type="button"
               className="btn btn--secondary btn--sm"
               onClick={() => setIsExpanded(!isExpanded)}
+              aria-expanded={isExpanded}
             >
               {isExpanded ? 'Collapse' : 'Expand'}
             </button>
             
             {hasActiveFilters && (
               <button
+                type="button"
                 className="btn btn--icon btn--sm"
                 onClick={resetFilters}
                 title="Clear all filters"
+                aria-label="Clear all filters"
               >
                 <X />
               </button>

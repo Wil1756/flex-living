@@ -11,10 +11,39 @@ export class ApiService {
   private googleService: GoogleReviewsService;
   private reviewsCache: NormalizedReview[] | null = null;
   private selectedReviewIds: Set<string> = new Set();
+  private static readonly STORAGE_KEY = 'flex-living-selected-reviews';
 
   private constructor() {
     this.hostawayService = HostawayService.getInstance();
     this.googleService = GoogleReviewsService.getInstance();
+    this.loadSelection();
+  }
+
+  /** Restore published review choices from the browser. */
+  private loadSelection(): void {
+    try {
+      const saved = window.localStorage.getItem(ApiService.STORAGE_KEY);
+      if (saved) {
+        const ids = JSON.parse(saved);
+        if (Array.isArray(ids)) {
+          this.selectedReviewIds = new Set(ids.map(String));
+        }
+      }
+    } catch {
+      // Storage can be unavailable (private mode, blocked cookies). Start empty.
+    }
+  }
+
+  /** Save published review choices so they survive a page reload. */
+  private saveSelection(): void {
+    try {
+      window.localStorage.setItem(
+        ApiService.STORAGE_KEY,
+        JSON.stringify(Array.from(this.selectedReviewIds))
+      );
+    } catch {
+      // Ignore storage errors.
+    }
   }
 
   public static getInstance(): ApiService {
@@ -103,13 +132,16 @@ export class ApiService {
    * Toggle review selection for public display
    */
   public async toggleReviewSelection(reviewId: string): Promise<boolean> {
+    let isSelected: boolean;
     if (this.selectedReviewIds.has(reviewId)) {
       this.selectedReviewIds.delete(reviewId);
-      return false;
+      isSelected = false;
     } else {
       this.selectedReviewIds.add(reviewId);
-      return true;
+      isSelected = true;
     }
+    this.saveSelection();
+    return isSelected;
   }
 
   /**

@@ -88,8 +88,10 @@ const ReviewsList: React.FC = () => {
 
   const SortButton: React.FC<{ field: SortField; children: React.ReactNode }> = ({ field, children }) => (
     <button
+      type="button"
       className={`sort-button ${sortField === field ? 'sort-button--active' : ''}`}
       onClick={() => handleSort(field)}
+      aria-pressed={sortField === field}
     >
       {children}
       {sortField === field && (
@@ -157,8 +159,11 @@ const ReviewsList: React.FC = () => {
 
                     <div className="review-card__actions">
                       <button
+                        type="button"
                         className={`btn btn--sm ${review.isSelected ? 'btn--success' : 'btn--secondary'}`}
                         onClick={() => toggleReviewSelection(review.id)}
+                        aria-pressed={review.isSelected}
+                        title={review.isSelected ? 'Remove from public page' : 'Publish to public page'}
                       >
                         {review.isSelected ? <Eye /> : <EyeOff />}
                         {review.isSelected ? 'Published' : 'Publish'}
@@ -190,8 +195,10 @@ const ReviewsList: React.FC = () => {
                       
                       {review.reviewText.length > 150 && (
                         <button
+                          type="button"
                           className="expand-button"
                           onClick={() => toggleReviewExpansion(review.id)}
+                          aria-expanded={isExpanded}
                         >
                           {isExpanded ? 'Show less' : 'Show more'}
                         </button>
