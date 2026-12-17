@@ -1,18 +1,18 @@
 /* Flex Living design tokens */
 :root {
   /* Light theme */
-  --primary-color: #274e4b;
-  --primary-hover: #1c3a38;
-  --primary-soft: #e6efed;
+  --primary-color: #0e7c6b;
+  --primary-hover: #0a6154;
+  --primary-soft: #e3f4f0;
   --secondary-color: #5b6b68;
   --success-color: #1f8a5b;
   --warning-color: #c97a12;
   --error-color: #c2413a;
-  --background-color: #f6f7f5;
+  --background-color: #f5f8f7;
   --surface-color: #ffffff;
-  --surface-muted: #f1f3f1;
-  --border-color: #e2e7e4;
-  --border-strong: #cfd8d4;
+  --surface-muted: #f0f5f3;
+  --border-color: #e0e8e5;
+  --border-strong: #cbd8d3;
   --text-primary: #14201e;
   --text-secondary: #56635f;
   --text-muted: #8a9692;

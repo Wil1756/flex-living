@@ -1,6 +1,7 @@
 import React from 'react';
 import { useReviews } from '../../contexts/ReviewsContext';
 import DashboardHeader from '../../components/Dashboard/DashboardHeader';
+import GuestIntelligence from '../../components/Dashboard/GuestIntelligence';
 import PropertyPerformance from '../../components/Dashboard/PropertyPerformance';
 import ReviewFilters from '../../components/Dashboard/ReviewFilters';
 import ReviewsList from '../../components/Dashboard/ReviewsList';
@@ -24,8 +25,13 @@ const Dashboard: React.FC = () => {
     <div className="dashboard">
       <div className="dashboard__container">
         <DashboardHeader />
-        
+
         <div className="dashboard__grid">
+          {/* Guest intelligence overview */}
+          <div className="dashboard__section dashboard__section--full">
+            <GuestIntelligence />
+          </div>
+
           {/* Property Performance Overview */}
           <div className="dashboard__section dashboard__section--full">
             <PropertyPerformance />

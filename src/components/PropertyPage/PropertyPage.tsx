@@ -1,10 +1,19 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Calendar, MessageSquare, Eye } from 'lucide-react';
+import { ArrowLeft, Calendar, MessageSquare, Eye, MapPin, ShieldCheck } from 'lucide-react';
 import { useReviews } from '../../contexts/ReviewsContext';
 import { format } from 'date-fns';
 import RatingDisplay from '../common/RatingDisplay';
 import './PropertyPage.css';
+
+const INFRA_LABELS: Record<string, string> = {
+  power_backup: 'Power backup',
+  water_supply: 'Water supply',
+  wifi: 'Wi-Fi',
+  security: 'Security',
+  breakfast: 'Breakfast',
+  road_access: 'Road access',
+};
 
 const PropertyPage: React.FC = () => {
   const { propertyId } = useParams<{ propertyId: string }>();
@@ -35,7 +44,10 @@ const PropertyPage: React.FC = () => {
     );
   }
 
+  const [propertyName, city] = property.propertyName.split(' — ');
   const categoryEntries = Object.entries(property.categoryRatings);
+  const infraEntries = categoryEntries.filter(([key]) => key in INFRA_LABELS);
+  const otherEntries = categoryEntries.filter(([key]) => !(key in INFRA_LABELS));
 
   return (
     <div className="property-page">
@@ -49,8 +61,14 @@ const PropertyPage: React.FC = () => {
 
         <section className="property-hero">
           <div className="property-hero__info">
-            <p className="property-hero__eyebrow">Public review page</p>
-            <h1>{property.propertyName}</h1>
+            <p className="property-hero__eyebrow">Guest review page · Uganda</p>
+            <h1>{propertyName}</h1>
+            {city ? (
+              <p className="property-hero__city">
+                <MapPin aria-hidden="true" />
+                {city}, Uganda
+              </p>
+            ) : null}
             <div className="property-hero__rating">
               <RatingDisplay rating={property.averageRating} size="lg" showStars={true} />
               <span className="rating-count">
@@ -75,11 +93,39 @@ const PropertyPage: React.FC = () => {
           </div>
         </section>
 
-        {categoryEntries.length > 0 && (
+        {infraEntries.length > 0 && (
+          <section className="property-categories">
+            <div className="property-section-head">
+              <div>
+                <h2>Infrastructure readiness</h2>
+                <p>What guests report about power, water, internet, and safety.</p>
+              </div>
+              <ShieldCheck className="property-section-icon" aria-hidden="true" />
+            </div>
+            <div className="property-categories__grid">
+              {infraEntries.map(([category, rating]) => (
+                <div key={category} className="infra-score">
+                  <div className="infra-score__head">
+                    <span className="category-name">{INFRA_LABELS[category]}</span>
+                    <span className="category-score-value">{rating.toFixed(1)}</span>
+                  </div>
+                  <div className="infra-score__track">
+                    <div
+                      className="infra-score__fill"
+                      style={{ width: `${Math.min(100, rating * 10)}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {otherEntries.length > 0 && (
           <section className="property-categories">
             <h2>Rating breakdown</h2>
             <div className="property-categories__grid">
-              {categoryEntries.map(([category, rating]) => (
+              {otherEntries.map(([category, rating]) => (
                 <div key={category} className="category-score">
                   <span className="category-name">{category.replace(/_/g, ' ')}</span>
                   <span className="category-score-value">{rating.toFixed(1)}</span>
@@ -128,7 +174,7 @@ const PropertyPage: React.FC = () => {
                       {review.categories.map((category, index) => (
                         <div key={index} className="category-score">
                           <span className="category-name">
-                            {category.category.replace(/_/g, ' ')}
+                            {INFRA_LABELS[category.category] || category.category.replace(/_/g, ' ')}
                           </span>
                           <span className="category-score-value">{category.rating}</span>
                         </div>

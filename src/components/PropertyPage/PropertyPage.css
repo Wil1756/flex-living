@@ -274,3 +274,69 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Uganda additions */
+.property-hero__city {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.9rem;
+}
+
+.property-hero__city svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--primary-color);
+}
+
+.property-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.property-section-head h2 {
+  margin-bottom: 0.2rem;
+}
+
+.property-section-head p {
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+}
+
+.property-section-icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--primary-color);
+  flex-shrink: 0;
+}
+
+.infra-score {
+  padding: 0.7rem 0.85rem;
+  background: var(--surface-muted);
+  border-radius: var(--radius-sm);
+}
+
+.infra-score__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+
+.infra-score__track {
+  height: 6px;
+  background: var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.infra-score__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2aa896, var(--primary-color));
+  border-radius: 999px;
+}

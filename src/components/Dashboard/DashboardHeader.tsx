@@ -18,10 +18,10 @@ const DashboardHeader: React.FC = () => {
       : '0.0';
 
   const stats = [
+    { label: 'Overall score', value: `${averageRating}/10`, icon: Star },
     { label: 'Total reviews', value: state.reviews.length, icon: MessageSquare },
-    { label: 'Published', value: state.selectedReviews.length, icon: Eye },
     { label: 'Properties', value: state.propertyPerformance.length, icon: Building2 },
-    { label: 'Average rating', value: averageRating, icon: Star },
+    { label: 'Published', value: state.selectedReviews.length, icon: Eye },
   ];
 
   return (
@@ -32,10 +32,10 @@ const DashboardHeader: React.FC = () => {
             <img src="/theflexliving_logo.png" alt="Flex Living" className="dashboard-header__logo" />
           </Link>
           <div>
-            <p className="dashboard-header__eyebrow">Reviews dashboard</p>
-            <h1>Guest reviews</h1>
+            <p className="dashboard-header__eyebrow">Uganda guest intelligence</p>
+            <h1>Know your guest. Improve every stay.</h1>
             <p className="dashboard-header__subtitle">
-              Read, filter, and publish reviews across every property.
+              Reviews, sentiment, and infrastructure signals across your Ugandan properties.
             </p>
           </div>
         </div>

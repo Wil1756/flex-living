@@ -1,9 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { TrendingUp, TrendingDown, Minus, Calendar, MessageSquare, ArrowUpRight } from 'lucide-react';
+import { TrendingUp, TrendingDown, Minus, Calendar, MessageSquare, ArrowUpRight, MapPin } from 'lucide-react';
 import { useReviews } from '../../contexts/ReviewsContext';
 import { formatDistanceToNow } from 'date-fns';
 import RatingDisplay from '../common/RatingDisplay';
+
+const INFRA_LABELS: Record<string, string> = {
+  power_backup: 'Power backup',
+  water_supply: 'Water supply',
+  wifi: 'Wi-Fi',
+  security: 'Security',
+  breakfast: 'Breakfast',
+  road_access: 'Road access',
+};
 
 const PropertyPerformance: React.FC = () => {
   const { state } = useReviews();
@@ -35,7 +44,7 @@ const PropertyPerformance: React.FC = () => {
     <div className="card">
       <div className="card__header">
         <h2>Property performance</h2>
-        <p>Monitor rating, volume, and publish rate for each property.</p>
+        <p>Rating, review volume, and infrastructure scores for each Ugandan property.</p>
       </div>
 
       <div className="card__content">
@@ -53,11 +62,24 @@ const PropertyPerformance: React.FC = () => {
                     ? Math.round((property.selectedReviews / property.totalReviews) * 100)
                     : 0;
 
+                const [propertyName, city] = property.propertyName.split(' — ');
+                const categoryEntries = Object.entries(property.categoryRatings);
+                const infraEntries = categoryEntries.filter(([key]) => key in INFRA_LABELS);
+                const otherEntries = categoryEntries.filter(([key]) => !(key in INFRA_LABELS));
+
                 return (
                   <article key={property.propertyId} className="property-card">
                     <div className="property-card__header">
                       <div className="property-card__title">
-                        <h3>{property.propertyName}</h3>
+                        <div>
+                          <h3>{propertyName}</h3>
+                          {city ? (
+                            <span className="property-card__city">
+                              <MapPin aria-hidden="true" />
+                              {city}, Uganda
+                            </span>
+                          ) : null}
+                        </div>
                         <div
                           className={`trend-indicator trend-indicator--${property.recentTrend}`}
                           title={getTrendLabel(property.recentTrend)}
@@ -87,10 +109,25 @@ const PropertyPerformance: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="property-card__categories">
-                      {Object.entries(property.categoryRatings)
-                        .slice(0, 3)
-                        .map(([category, rating]) => (
+                    {infraEntries.length > 0 && (
+                      <div className="property-card__infra">
+                        <div className="property-card__infra-title">Infrastructure readiness</div>
+                        <div className="property-card__categories">
+                          {infraEntries.map(([category, rating]) => (
+                            <div key={category} className="category-rating">
+                              <span className="category-rating__label">
+                                {INFRA_LABELS[category]}
+                              </span>
+                              <span className="category-rating__value">{rating.toFixed(1)}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {otherEntries.length > 0 && (
+                      <div className="property-card__categories">
+                        {otherEntries.slice(0, 3).map(([category, rating]) => (
                           <div key={category} className="category-rating">
                             <span className="category-rating__label">
                               {category.replace(/_/g, ' ')}
@@ -98,7 +135,8 @@ const PropertyPerformance: React.FC = () => {
                             <span className="category-rating__value">{rating.toFixed(1)}</span>
                           </div>
                         ))}
-                    </div>
+                      </div>
+                    )}
 
                     <div className="property-card__footer">
                       <div className="property-card__last-review">
