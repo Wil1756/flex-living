@@ -1113,3 +1113,9 @@
     padding: 0.85rem 1rem;
   }
 }
+
+.dashboard__section--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}

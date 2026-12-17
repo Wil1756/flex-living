@@ -47,7 +47,7 @@ const GuestIntelligence: React.FC = () => {
     .slice(0, 5);
 
   const needsAttention = [...driverStats]
-    .filter((driver) => driver.avg < 8.6)
+    .filter((driver) => driver.avg < 8.8)
     .sort((a, b) => a.avg - b.avg)
     .slice(0, 4);
 

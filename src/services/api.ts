@@ -11,6 +11,7 @@ export class ApiService {
   private googleService: GoogleReviewsService;
   private reviewsCache: NormalizedReview[] | null = null;
   private selectedReviewIds: Set<string> = new Set();
+  private hasSavedSelection = false;
   private static readonly STORAGE_KEY = 'flex-living-selected-reviews';
 
   private constructor() {
@@ -27,6 +28,7 @@ export class ApiService {
         const ids = JSON.parse(saved);
         if (Array.isArray(ids)) {
           this.selectedReviewIds = new Set(ids.map(String));
+          this.hasSavedSelection = true;
         }
       }
     } catch {
@@ -111,7 +113,16 @@ export class ApiService {
     }
     
     const allReviews = [...hostawayReviews, ...googleReviews];
-    
+
+    // First visit: publish the strongest reviews so public pages are not empty.
+    if (!this.hasSavedSelection && allReviews.length > 0) {
+      allReviews
+        .filter(review => review.overallRating >= 9)
+        .forEach(review => this.selectedReviewIds.add(review.id));
+      this.hasSavedSelection = true;
+      this.saveSelection();
+    }
+
     return allReviews.map(review => ({
       ...review,
       isSelected: this.selectedReviewIds.has(review.id)

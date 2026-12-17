@@ -27,13 +27,9 @@ const Dashboard: React.FC = () => {
         <DashboardHeader />
 
         <div className="dashboard__grid">
-          {/* Guest intelligence overview */}
-          <div className="dashboard__section dashboard__section--full">
+          {/* Guest intelligence and property performance */}
+          <div className="dashboard__section dashboard__section--full dashboard__section--stack">
             <GuestIntelligence />
-          </div>
-
-          {/* Property Performance Overview */}
-          <div className="dashboard__section dashboard__section--full">
             <PropertyPerformance />
           </div>
 
