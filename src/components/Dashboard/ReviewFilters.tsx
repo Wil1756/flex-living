@@ -89,7 +89,7 @@ const ReviewFilters: React.FC = () => {
   const hasActiveFilters = getActiveFiltersCount() > 0;
 
   return (
-    <div className="review-filters card">
+    <div className="review-filters card" data-reveal>
       <div className="card__header">
         <div className="review-filters__header">
           <div className="review-filters__title">

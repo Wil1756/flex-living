@@ -49,7 +49,7 @@ const PropertyPerformance: React.FC = () => {
   };
 
   return (
-    <div className="card">
+    <div className="card" data-reveal>
       <div className="card__header">
         <h2>Property performance</h2>
         <p>Top-rated properties district by district, with rating, review volume, and infrastructure scores.</p>
@@ -85,7 +85,7 @@ const PropertyPerformance: React.FC = () => {
         ) : (
           <div className="property-performance">
             <div className="property-performance__grid">
-              {visibleProperties.map((property) => {
+              {visibleProperties.map((property, index) => {
                 const publishRate =
                   property.totalReviews > 0
                     ? Math.round((property.selectedReviews / property.totalReviews) * 100)
@@ -98,7 +98,12 @@ const PropertyPerformance: React.FC = () => {
                 const otherEntries = categoryEntries.filter(([key]) => !(key in INFRA_LABELS));
 
                 return (
-                  <article key={property.propertyId} className="property-card">
+                  <article
+                    key={property.propertyId}
+                    className="property-card"
+                    data-reveal
+                    style={{ '--reveal-delay': `${Math.min(index, 8) * 50}ms` } as React.CSSProperties}
+                  >
                     <div className="property-card__header">
                       <div className="property-card__title">
                         <div>

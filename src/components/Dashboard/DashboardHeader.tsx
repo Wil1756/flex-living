@@ -27,7 +27,7 @@ const DashboardHeader: React.FC = () => {
   return (
     <header className="dashboard-header">
       <div className="dashboard-header__content">
-        <div className="dashboard-header__title">
+        <div className="dashboard-header__title" data-reveal="fade">
           <Link to="/dashboard" className="dashboard-header__logo-link" aria-label="Flex Living dashboard">
             <img src="/theflexliving_logo.png" alt="Flex Living" className="dashboard-header__logo" />
           </Link>
@@ -64,8 +64,13 @@ const DashboardHeader: React.FC = () => {
       </div>
 
       <div className="dashboard-header__stats">
-        {stats.map(({ label, value, icon: Icon }) => (
-          <div className="stat-card" key={label}>
+        {stats.map(({ label, value, icon: Icon }, index) => (
+          <div
+            className="stat-card"
+            key={label}
+            data-reveal
+            style={{ '--reveal-delay': `${index * 70}ms` } as React.CSSProperties}
+          >
             <div className="stat-card__top">
               <span className="stat-card__label">{label}</span>
               <Icon className="stat-card__icon" aria-hidden="true" />

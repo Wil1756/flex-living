@@ -135,7 +135,7 @@ const ReviewsList: React.FC = () => {
   );
 
   return (
-    <div className="reviews-list card">
+    <div className="reviews-list card" data-reveal>
       <div className="card__header">
         <div className="reviews-list__header">
           <h3>Reviews ({sortedReviews.length})</h3>
@@ -163,14 +163,19 @@ const ReviewsList: React.FC = () => {
           </div>
         ) : (
           <div className="reviews-grid">
-            {sortedReviews.map((review) => {
+            {sortedReviews.map((review, index) => {
               const isExpanded = expandedReviews.has(review.id);
               const reviewTextPreview = review.reviewText.length > 150 
                 ? review.reviewText.substring(0, 150) + '...'
                 : review.reviewText;
 
               return (
-                <div key={review.id} className="review-card">
+                <div
+                  key={review.id}
+                  className="review-card"
+                  data-reveal
+                  style={{ '--reveal-delay': `${Math.min(index, 8) * 50}ms` } as React.CSSProperties}
+                >
                   <div className="review-card__header">
                     <div className="review-card__meta">
                       <div className="review-card__rating">

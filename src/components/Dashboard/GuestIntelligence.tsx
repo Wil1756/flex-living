@@ -93,7 +93,7 @@ const GuestIntelligence: React.FC = () => {
     .join(' ');
 
   return (
-    <section className="intel card">
+    <section className="intel card" data-reveal>
       <div className="card__header intel__header">
         <div>
           <p className="intel__eyebrow">Guest intelligence</p>

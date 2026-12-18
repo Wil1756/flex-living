@@ -24,7 +24,7 @@ const AiCopilot: React.FC = () => {
   };
 
   return (
-    <section className="ai-copilot card">
+    <section className="ai-copilot card" data-reveal>
       <div className="card__header ai-copilot__header">
         <div>
           <p className="intel__eyebrow">AI guest copilot</p>
@@ -107,7 +107,12 @@ const AiCopilot: React.FC = () => {
           ) : (
             <div className="alert-list">
               {alerts.map((alert, index) => (
-                <div className={`alert-card alert-card--${alert.severity}`} key={`${alert.propertyName}-${index}`}>
+                <div
+                  className={`alert-card alert-card--${alert.severity}`}
+                  key={`${alert.propertyName}-${index}`}
+                  data-reveal
+                  style={{ '--reveal-delay': `${Math.min(index, 6) * 55}ms` } as React.CSSProperties}
+                >
                   <div className="alert-card__top">
                     <span className={`alert-card__severity alert-card__severity--${alert.severity}`}>
                       {alert.severity}

@@ -1608,3 +1608,215 @@
     flex-direction: row;
   }
 }
+
+/* Motion layer: SpaceX-inspired reveals and micro-interactions */
+html {
+  scroll-behavior: smooth;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+[data-reveal='fade'] {
+  transform: none;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal='fade'].is-revealed {
+  animation-name: reveal-fade;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ring-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Animated data visuals */
+.score-ring {
+  animation: ring-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.trend-bar__fill {
+  transform-origin: bottom;
+  animation: grow-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.driver-row__bar > span {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  animation: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sentiment-strip__bar .seg {
+  transform-origin: left;
+  animation: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-answer,
+.reply-draft {
+  animation: slide-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Micro-interactions */
+.property-card,
+.review-card,
+.alert-card,
+.stat-card {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
+}
+
+.property-card:hover,
+.review-card:hover,
+.alert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -24px rgb(15 23 42 / 0.45);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.btn,
+.region-chip,
+.ai-chip,
+.tone-chip,
+.sort-button,
+.ai-copilot__form .btn,
+.dashboard-header__logo,
+.dashboard-header__logo-link {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn:hover:not(:disabled),
+.region-chip:hover,
+.ai-chip:hover,
+.tone-chip:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled),
+.ai-chip:active,
+.region-chip:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.dashboard-header__logo:hover {
+  transform: scale(1.04);
+}
+
+.btn--primary:hover:not(:disabled) {
+  box-shadow: 0 12px 26px -14px var(--primary-color);
+}
+
+.alert-card__severity {
+  transition: transform 0.2s ease;
+}
+
+.alert-card:hover .alert-card__severity {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .score-ring,
+  .trend-bar__fill,
+  .driver-row__bar > span,
+  .sentiment-strip__bar .seg,
+  .ai-answer,
+  .reply-draft {
+    animation: none !important;
+  }
+
+  .property-card:hover,
+  .review-card:hover,
+  .alert-card:hover,
+  .stat-card:hover,
+  .btn:hover,
+  .region-chip:hover,
+  .ai-chip:hover,
+  .tone-chip:hover,
+  .dashboard-header__logo:hover {
+    transform: none;
+  }
+}
