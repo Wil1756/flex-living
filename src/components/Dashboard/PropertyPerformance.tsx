@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TrendingUp, TrendingDown, Minus, Calendar, MessageSquare, ArrowUpRight, MapPin } from 'lucide-react';
 import { useReviews } from '../../contexts/ReviewsContext';
 import { formatDistanceToNow } from 'date-fns';
 import RatingDisplay from '../common/RatingDisplay';
+import { getRegionForCity, getRegions } from '../../services/ai';
 
 const INFRA_LABELS: Record<string, string> = {
   power_backup: 'Power backup',
@@ -17,6 +18,13 @@ const INFRA_LABELS: Record<string, string> = {
 const PropertyPerformance: React.FC = () => {
   const { state } = useReviews();
   const { propertyPerformance } = state;
+  const [regionFilter, setRegionFilter] = useState('All');
+
+  const visibleProperties = propertyPerformance.filter((property) => {
+    if (regionFilter === 'All') return true;
+    const city = property.propertyName.split(' — ')[1]?.trim() || '';
+    return getRegionForCity(city) === regionFilter;
+  });
 
   const getTrendIcon = (trend: 'up' | 'down' | 'stable') => {
     switch (trend) {
@@ -44,10 +52,31 @@ const PropertyPerformance: React.FC = () => {
     <div className="card">
       <div className="card__header">
         <h2>Property performance</h2>
-        <p>Rating, review volume, and infrastructure scores for each Ugandan property.</p>
+        <p>Top-rated properties district by district, with rating, review volume, and infrastructure scores.</p>
       </div>
 
       <div className="card__content">
+        <div className="region-filter">
+          {['All', ...getRegions()].map((region) => (
+            <button
+              type="button"
+              key={region}
+              className={`region-chip ${regionFilter === region ? 'region-chip--active' : ''}`}
+              onClick={() => setRegionFilter(region)}
+              aria-pressed={regionFilter === region}
+            >
+              {region === 'All' ? 'All Uganda' : region}
+              <span className="region-chip__count">
+                {region === 'All'
+                  ? propertyPerformance.length
+                  : propertyPerformance.filter((property) => {
+                      const city = property.propertyName.split(' — ')[1]?.trim() || '';
+                      return getRegionForCity(city) === region;
+                    }).length}
+              </span>
+            </button>
+          ))}
+        </div>
         {propertyPerformance.length === 0 ? (
           <div className="empty-state">
             <MessageSquare className="empty-state__icon" aria-hidden="true" />
@@ -56,13 +85,14 @@ const PropertyPerformance: React.FC = () => {
         ) : (
           <div className="property-performance">
             <div className="property-performance__grid">
-              {propertyPerformance.map((property) => {
+              {visibleProperties.map((property) => {
                 const publishRate =
                   property.totalReviews > 0
                     ? Math.round((property.selectedReviews / property.totalReviews) * 100)
                     : 0;
 
                 const [propertyName, city] = property.propertyName.split(' — ');
+                const region = city ? getRegionForCity(city) : '';
                 const categoryEntries = Object.entries(property.categoryRatings);
                 const infraEntries = categoryEntries.filter(([key]) => key in INFRA_LABELS);
                 const otherEntries = categoryEntries.filter(([key]) => !(key in INFRA_LABELS));
@@ -76,9 +106,12 @@ const PropertyPerformance: React.FC = () => {
                           {city ? (
                             <span className="property-card__city">
                               <MapPin aria-hidden="true" />
-                              {city}, Uganda
+                              {city} · {region} Region, Uganda
                             </span>
                           ) : null}
+                          {property.averageRating >= 8.7 && (
+                            <span className="top-rated-badge">Top rated</span>
+                          )}
                         </div>
                         <div
                           className={`trend-indicator trend-indicator--${property.recentTrend}`}

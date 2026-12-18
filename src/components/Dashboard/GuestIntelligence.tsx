@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, ThumbsUp, AlertTriangle, TrendingUp } from 'lucide-react';
 import { useReviews } from '../../contexts/ReviewsContext';
+import { getRegionForListing, getSentimentBreakdown } from '../../services/ai';
 
 interface Driver {
   key: string;
@@ -30,6 +31,11 @@ const GuestIntelligence: React.FC = () => {
   }
 
   const overall = reviews.reduce((sum, review) => sum + review.overallRating, 0) / reviews.length;
+  const regions = new Set(reviews.map((review) => getRegionForListing(review.listingName)));
+  const sentiment = getSentimentBreakdown(reviews);
+  const sentimentTotal = Math.max(reviews.length, 1);
+  const positivePct = Math.round((sentiment.positive / sentimentTotal) * 100);
+  const neutralPct = Math.round((sentiment.neutral / sentimentTotal) * 100);
 
   const driverStats = DRIVERS.map((driver) => {
     const matched = reviews.filter((review) => {
@@ -113,7 +119,7 @@ const GuestIntelligence: React.FC = () => {
           </div>
           <div className="intel__score-label">Overall guest score</div>
           <div className="intel__score-meta">
-            {reviews.length} reviews · {propertyPerformance.length} properties
+            {reviews.length} reviews · {propertyPerformance.length} properties · {regions.size} regions
           </div>
         </div>
 
@@ -174,6 +180,18 @@ const GuestIntelligence: React.FC = () => {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="sentiment-strip">
+        <span className="sentiment-strip__label">Guest sentiment</span>
+        <div className="sentiment-strip__bar" aria-hidden="true">
+          <span className="seg seg--pos" style={{ width: `${positivePct}%` }} />
+          <span className="seg seg--neu" style={{ width: `${neutralPct}%` }} />
+          <span className="seg seg--neg" style={{ width: `${100 - positivePct - neutralPct}%` }} />
+        </div>
+        <span className="sentiment-strip__meta">
+          {sentiment.positive} positive · {sentiment.neutral} neutral · {sentiment.negative} negative
+        </span>
       </div>
 
       <div className="intel__summary">

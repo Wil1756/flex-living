@@ -393,6 +393,67 @@ const MOCK_HOSTAWAY_REVIEWS: HostawayReview[] = [
   },
 ];
 
+// Top-rated properties in more Ugandan districts (Eastern, Western, Northern, Central).
+// Each review covers the infrastructure signals guests care about most in Uganda.
+interface ExtraReviewSeed {
+  id: number;
+  rating: number;
+  text: string;
+  guest: string;
+  listing: string;
+  date: string;
+  ratings: Record<string, number>;
+}
+
+const extraReviewSeeds: ExtraReviewSeed[] = [
+  // Mbale — Eastern (Bugisu)
+  { id: 9019, rating: 9.5, text: 'Beautiful views of Mount Elgon and a spotless room. The generator kept the lights on during a storm and the staff served fresh malewa for breakfast.', guest: 'Esther Wanyama', listing: 'Mbale Mountain Lodge — Mbale', date: '2026-12-16 08:30:00', ratings: { cleanliness: 10, communication: 9, location: 10, value: 9, comfort: 9, power_backup: 10, breakfast: 10, staff: 10 } },
+  { id: 9020, rating: 9.0, text: 'Quiet, secure and very clean. The road up to the lodge is steep but usable in the evening. Wi-Fi was strong in the lounge and breakfast was generous.', guest: 'Brian Wamala', listing: 'Mbale Mountain Lodge — Mbale', date: '2026-12-08 15:10:00', ratings: { cleanliness: 9, communication: 9, location: 9, value: 9, comfort: 9, wifi: 9, security: 10, road_access: 8, breakfast: 9, staff: 9 } },
+  { id: 9021, rating: 8.5, text: 'Friendly team and hot water every morning. Wi-Fi dropped in the evening and the road was dusty, but the host arranged a boda and a hotspot right away.', guest: 'Clare Nambozo', listing: 'Mbale Mountain Lodge — Mbale', date: '2026-11-29 18:20:00', ratings: { cleanliness: 9, communication: 10, location: 8, value: 8, comfort: 8, wifi: 7, road_access: 7, staff: 10, water_supply: 9 } },
+  // Fort Portal — Western (Tooro)
+  { id: 9022, rating: 9.5, text: 'The crater views are unreal. Reliable backup power, fast Wi-Fi and a breakfast with fresh fruit and firinda. Staff were warm and helpful with directions.', guest: 'Moses Mugisa', listing: 'Fort Portal Crater View — Fort Portal', date: '2026-12-15 09:00:00', ratings: { cleanliness: 10, communication: 10, location: 10, value: 9, comfort: 9, power_backup: 10, wifi: 9, breakfast: 10, staff: 10 } },
+  { id: 9023, rating: 9.0, text: 'Clean rooms and a peaceful garden. Security at the gate was reassuring. Water pressure was good and the road from town is tarmacked almost to the gate.', guest: 'Hannah Akiiki', listing: 'Fort Portal Crater View — Fort Portal', date: '2026-12-04 12:40:00', ratings: { cleanliness: 9, communication: 9, location: 10, value: 8, comfort: 9, security: 10, water_supply: 9, road_access: 9, staff: 9 } },
+  { id: 9024, rating: 8.5, text: 'Great stay for a work trip. The generator kicked in fast. Breakfast could have more local options, and the Wi-Fi was slow during meetings.', guest: 'Isaac Kigongo', listing: 'Fort Portal Crater View — Fort Portal', date: '2026-11-26 07:50:00', ratings: { cleanliness: 9, communication: 9, location: 9, value: 8, comfort: 8, power_backup: 9, wifi: 7, breakfast: 7, staff: 9 } },
+  // Kasese — Western (Rwenzori)
+  { id: 9025, rating: 9.0, text: 'Perfect base for a Rwenzori hike. The staff stored our bags, the water was hot all evening and security was excellent. Backup power worked without a pause.', guest: 'Nadia Kobusingye', listing: 'Kasese Rwenzori Lodge — Kasese', date: '2026-12-14 17:15:00', ratings: { cleanliness: 9, communication: 9, location: 10, value: 9, comfort: 9, power_backup: 10, water_supply: 10, security: 10, staff: 9, road_access: 8 } },
+  { id: 9026, rating: 8.5, text: 'Clean and comfortable with a lovely mountain view. The road past town is rough in the rain, but the host shared clear directions and met us at the junction.', guest: 'Tom Ochieng', listing: 'Kasese Rwenzori Lodge — Kasese', date: '2026-12-01 10:05:00', ratings: { cleanliness: 9, communication: 10, location: 9, value: 8, comfort: 8, road_access: 7, staff: 10, breakfast: 9 } },
+  { id: 9027, rating: 9.5, text: 'Spotless room, strong Wi-Fi and a delicious breakfast. The team arranged a guide for us and checked in daily. Highly recommend this lodge.', guest: 'Ruth Ithungu', listing: 'Kasese Rwenzori Lodge — Kasese', date: '2026-11-22 14:30:00', ratings: { cleanliness: 10, communication: 10, location: 10, value: 9, comfort: 10, wifi: 10, breakfast: 10, staff: 10 } },
+  // Hoima — Western (Bunyoro)
+  { id: 9028, rating: 9.0, text: 'Modern apartment with reliable power backup and fast internet. The security team was professional and the breakfast included fresh juice and eggs.', guest: 'Andrew Byaruhanga', listing: 'Hoima Albertine Stay — Hoima', date: '2026-12-13 11:20:00', ratings: { cleanliness: 9, communication: 9, location: 9, value: 9, comfort: 9, power_backup: 10, wifi: 9, security: 10, breakfast: 9, staff: 9 } },
+  { id: 9029, rating: 8.5, text: 'Good value in Hoima. Water was hot and the room was clean. The Wi-Fi was weak in the bedroom but worked well at the desk.', guest: 'Patricia Aheebwa', listing: 'Hoima Albertine Stay — Hoima', date: '2026-12-02 19:00:00', ratings: { cleanliness: 9, communication: 9, location: 8, value: 9, comfort: 8, wifi: 7, water_supply: 9, staff: 9 } },
+  { id: 9030, rating: 9.5, text: 'A great stay for oil and gas contractors. Quiet, secure, clean and the backup power never flickered. Staff went out of their way to help.', guest: 'Samuel Ategeka', listing: 'Hoima Albertine Stay — Hoima', date: '2026-11-24 08:45:00', ratings: { cleanliness: 10, communication: 10, location: 9, value: 9, comfort: 9, power_backup: 10, security: 10, staff: 10 } },
+  // Kabale — Western (Kigezi)
+  { id: 9031, rating: 9.0, text: 'Crisp mountain air and a very clean room. Hot water was reliable, security was strong and staff served a hearty breakfast with Irish potatoes.', guest: 'Doreen Atuhaire', listing: 'Kabale Kigezi Retreat — Kabale', date: '2026-12-11 07:40:00', ratings: { cleanliness: 9, communication: 10, location: 9, value: 9, comfort: 9, water_supply: 10, security: 10, breakfast: 10, staff: 10 } },
+  { id: 9032, rating: 8.5, text: 'Peaceful and well kept. The road to the retreat is narrow but tarmac. Wi-Fi was good in the common area. The generator started fast during an outage.', guest: 'Julius Tumusiime', listing: 'Kabale Kigezi Retreat — Kabale', date: '2026-11-30 16:05:00', ratings: { cleanliness: 9, communication: 9, location: 9, value: 8, comfort: 8, power_backup: 9, wifi: 8, road_access: 8, staff: 9 } },
+  { id: 9033, rating: 9.5, text: 'Warmest hosts in Kabale. They helped us plan a lake trip and the room was spotless. Hot showers, great breakfast and a safe compound.', guest: 'Miriam Kansiime', listing: 'Kabale Kigezi Retreat — Kabale', date: '2026-11-19 13:15:00', ratings: { cleanliness: 10, communication: 10, location: 9, value: 10, comfort: 10, water_supply: 10, breakfast: 10, security: 10, staff: 10 } },
+  // Arua — Northern (West Nile)
+  { id: 9034, rating: 9.0, text: 'Clean and secure with a strong Wi-Fi connection. The generator handled a long outage. Staff organised airport pickup and breakfast was fresh.', guest: 'Godfrey Avua', listing: 'Arua West Nile Residence — Arua', date: '2026-12-10 12:00:00', ratings: { cleanliness: 9, communication: 10, location: 9, value: 9, comfort: 9, power_backup: 10, wifi: 9, security: 10, breakfast: 9, staff: 10 } },
+  { id: 9035, rating: 8.5, text: 'Comfortable stay in Arua. Water pressure was a little low in the morning and the road outside is dusty, but the team was responsive and friendly.', guest: 'Peace Dradiku', listing: 'Arua West Nile Residence — Arua', date: '2026-11-28 09:25:00', ratings: { cleanliness: 9, communication: 9, location: 8, value: 8, comfort: 8, water_supply: 7, road_access: 7, staff: 9 } },
+  { id: 9036, rating: 9.5, text: 'Excellent service and spotless rooms. Backup power was seamless and the Wi-Fi handled video calls all day. Breakfast had fresh fruit and local tea.', guest: 'Robert Edema', listing: 'Arua West Nile Residence — Arua', date: '2026-11-20 18:50:00', ratings: { cleanliness: 10, communication: 10, location: 9, value: 9, comfort: 9, power_backup: 10, wifi: 10, breakfast: 10, staff: 10 } },
+  // Lira — Northern (Lango)
+  { id: 9037, rating: 9.0, text: 'Very clean and quiet. The security guard was welcoming and the generator kept everything running. The team served a tasty local breakfast.', guest: 'Betty Akello', listing: 'Lira Comfort Suites — Lira', date: '2026-12-09 08:10:00', ratings: { cleanliness: 10, communication: 9, location: 9, value: 9, comfort: 9, power_backup: 10, security: 10, breakfast: 9, staff: 9 } },
+  { id: 9038, rating: 8.5, text: 'Good place for a business trip. Wi-Fi was steady at the desk and the water was hot. The road to the hotel gets busy in the evening.', guest: 'Denis Opio', listing: 'Lira Comfort Suites — Lira', date: '2026-11-27 20:15:00', ratings: { cleanliness: 9, communication: 9, location: 8, value: 8, comfort: 8, wifi: 9, water_supply: 9, road_access: 7, staff: 9 } },
+  { id: 9039, rating: 9.5, text: 'A lovely surprise in Lira. Spotless room, reliable backup power and a very helpful team. Breakfast was generous and parking was secure.', guest: 'Margaret Adong', listing: 'Lira Comfort Suites — Lira', date: '2026-11-18 11:30:00', ratings: { cleanliness: 10, communication: 10, location: 9, value: 10, comfort: 9, power_backup: 10, security: 10, breakfast: 10, staff: 10 } },
+  // Masaka — Central (Buganda)
+  { id: 9040, rating: 9.0, text: 'Lovely garden and very clean rooms. The generator kicked in quickly, Wi-Fi was fast and staff arranged a taxi to the town centre.', guest: 'Joseph Ssekandi', listing: 'Masaka Garden Suites — Masaka', date: '2026-12-07 14:00:00', ratings: { cleanliness: 9, communication: 10, location: 9, value: 9, comfort: 9, power_backup: 10, wifi: 9, security: 9, staff: 10 } },
+  { id: 9041, rating: 8.5, text: 'Comfortable and secure. Hot water worked well. Breakfast was simple and the road from Masaka town is tarmac. Wi-Fi was slow in the evening.', guest: 'Annet Nabukenya', listing: 'Masaka Garden Suites — Masaka', date: '2026-11-25 17:45:00', ratings: { cleanliness: 9, communication: 9, location: 9, value: 8, comfort: 8, wifi: 7, water_supply: 9, road_access: 9, staff: 9 } },
+  { id: 9042, rating: 9.5, text: 'A gem on the Masaka highway. Rooms were spotless, security was excellent and the host welcomed us with fresh juice. Power backup was instant.', guest: 'Paul Kiyingi', listing: 'Masaka Garden Suites — Masaka', date: '2026-11-17 10:20:00', ratings: { cleanliness: 10, communication: 10, location: 9, value: 10, comfort: 9, power_backup: 10, security: 10, staff: 10, breakfast: 9 } },
+];
+
+for (const seed of extraReviewSeeds) {
+  MOCK_HOSTAWAY_REVIEWS.push({
+    id: seed.id,
+    type: 'guest-to-host',
+    status: 'published',
+    rating: seed.rating,
+    publicReview: seed.text,
+    reviewCategory: Object.entries(seed.ratings).map(([category, rating]) => ({ category, rating })),
+    submittedAt: seed.date,
+    guestName: seed.guest,
+    listingName: seed.listing,
+  });
+}
+
 export class HostawayService {
   private static instance: HostawayService;
 

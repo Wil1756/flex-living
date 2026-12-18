@@ -2,6 +2,7 @@ import React from 'react';
 import { useReviews } from '../../contexts/ReviewsContext';
 import DashboardHeader from '../../components/Dashboard/DashboardHeader';
 import GuestIntelligence from '../../components/Dashboard/GuestIntelligence';
+import AiCopilot from '../../components/Dashboard/AiCopilot';
 import PropertyPerformance from '../../components/Dashboard/PropertyPerformance';
 import ReviewFilters from '../../components/Dashboard/ReviewFilters';
 import ReviewsList from '../../components/Dashboard/ReviewsList';
@@ -30,6 +31,7 @@ const Dashboard: React.FC = () => {
           {/* Guest intelligence and property performance */}
           <div className="dashboard__section dashboard__section--full dashboard__section--stack">
             <GuestIntelligence />
+            <AiCopilot />
             <PropertyPerformance />
           </div>
 

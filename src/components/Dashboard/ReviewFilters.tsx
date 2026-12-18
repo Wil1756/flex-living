@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Filter, X, Calendar, Star, Building, Tag } from 'lucide-react';
 import { useReviews } from '../../contexts/ReviewsContext';
-import { ReviewFilters as IReviewFilters } from '../../types/review';
 
 const ReviewFilters: React.FC = () => {
   const { state, setFilters, resetFilters } = useReviews();
