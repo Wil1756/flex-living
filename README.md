@@ -1,264 +1,85 @@
-# Flex Living - Reviews Dashboard
+# Flex Living — Uganda Guest Intelligence
 
+A guest reviews and reputation dashboard for top-rated Flex Living properties across Uganda. Property managers read, filter, and publish guest reviews, track sentiment and infrastructure signals, use AI tools to answer guest questions and draft replies, and share a clean public review page for each property.
 
-🚀 **Live Demo:** [https://flex-living-fawn.vercel.app/dashboard](https://flex-living-fawn.vercel.app/dashboard)
+**Live demo:** [https://flex-living-fawn.vercel.app/dashboard](https://flex-living-fawn.vercel.app/dashboard)
 
+## Features
 
-A comprehensive reviews management dashboard for Flex Living properties, enabling managers to assess property performance based on guest reviews from multiple channels.
+- **Guest intelligence** — overall guest score, 6-week rating trend, most praised drivers, drivers that need attention, guest sentiment breakdown, and an AI-style summary.
+- **AI guest copilot** — ask questions about guest reviews in plain language (for example "What do guests say about Wi-Fi in Mbale?"). Answers quote real reviews.
+- **Risk alerts** — flags properties with weak infrastructure scores or negative reviews, with a suggested action for each.
+- **AI reply writer** — draft a host reply for any review in a warm, professional, or short tone, then copy it.
+- **Sentiment badges** — each review is tagged positive, neutral, or negative by local sentiment analysis.
+- **Ugandan infrastructure signals** — reviews and scores cover power backup, water supply, Wi-Fi, security, breakfast, road access, and staff service.
+- **Uganda-wide portfolio** — 14 top-rated properties with 42 reviews across 13 districts in Central, Eastern, Northern, and Western Uganda: Kampala (Kololo, Nakasero), Entebbe, Masaka, Jinja, Mbale, Gulu, Lira, Arua, Mbarara, Fort Portal, Kasese, Hoima, and Kabale.
+- **Region filter** — filter property performance by Central, Eastern, Northern, or Western region.
+- **Property performance** — rating, review volume, publish rate, trend, top-rated badge, and infrastructure readiness for each property.
+- **Filters** — filter by rating, category, channel, status, property, and date range.
+- **Review management** — publish or hide reviews for the public page. Choices are saved in the browser, so they survive a reload.
+- **Sorting** — sort by date, rating, guest, or property.
+- **Public property page** — `/property/:propertyId` shows only published reviews, infrastructure readiness, the rating breakdown, and review counts.
+- **Dark mode** — follows the system theme and remembers the user's choice.
+- **Responsive** — works on desktop, tablet, and phone.
 
-## 🚀 Features
+## Tech stack
 
-### Manager Dashboard
-- **Property Performance Overview**: Visual cards showing key metrics for each property
-- **Advanced Filtering**: Filter reviews by rating, category, channel, status, property, and date range
-- **Review Management**: Select/deselect reviews for public display
-- **Sorting Options**: Sort by date, rating, guest name, or property
-- **Real-time Analytics**: Live performance metrics and trend indicators
+- React 19 + TypeScript
+- React Router 7
+- Context API + `useReducer`
+- Hostaway API with a Ugandan demo fallback
+- Local AI layer in `src/services/ai.ts` (sentiment, themes, replies, guest Q&A, risk alerts)
+- Lucide icons, date-fns
+- Create React App build, deployed on Vercel
 
-### Public Review Display
-- **Property-specific Pages**: Dedicated pages for each property showing selected reviews
-- **Flex Living Design**: Consistent styling matching the Flex Living brand
-- **Review Showcase**: Clean, modern display of approved guest reviews
-- **Responsive Design**: Mobile-first approach ensuring great UX across devices
+## Run locally
 
-### Multi-channel Integration
-- **Hostaway API**: Full integration with normalized review data
-- **Google Reviews**: Explored integration with documented limitations
-- **Extensible Architecture**: Ready for additional review sources
-
-## 🛠 Tech Stack
-
-### Frontend
-- **React 18** with TypeScript for type-safe development
-- **React Router** for client-side routing
-- **React Context API** for state management
-- **CSS Custom Properties** for consistent theming
-- **Lucide React** for modern icons
-- **date-fns** for date formatting and manipulation
-
-### Data Layer
-- **Hostaway API Integration** with mock data fallback
-- **Google Places API** research and implementation guidelines
-- **Normalized Data Models** for consistent cross-platform handling
-- **Service Layer Architecture** for clean separation of concerns
-
-### Development Tools
-- **Create React App** for project scaffolding
-- **TypeScript** for enhanced developer experience
-- **ESLint** for code quality
-- **CSS Modules** approach for component styling
-
-## 📁 Project Structure
-
-```
-src/
-├── components/
-│   ├── Dashboard/
-│   │   ├── Dashboard.tsx           # Main dashboard container
-│   │   ├── DashboardHeader.tsx     # Header with stats and actions
-│   │   ├── PropertyPerformance.tsx # Property overview cards
-│   │   ├── ReviewFilters.tsx       # Advanced filtering component
-│   │   ├── ReviewsList.tsx         # Sortable reviews list
-│   │   └── Dashboard.css           # Dashboard-specific styles
-│   ├── PropertyPage/
-│   │   ├── PropertyPage.tsx        # Public property review display
-│   │   └── PropertyPage.css        # Property page styles
-│   └── common/
-│       ├── LoadingSpinner.tsx      # Reusable loading component
-│       └── ErrorMessage.tsx        # Error display component
-├── contexts/
-│   └── ReviewsContext.tsx          # Global state management
-├── services/
-│   ├── api.ts                      # Main API service layer
-│   ├── hostaway.ts                 # Hostaway integration
-│   └── google.ts                   # Google Reviews exploration
-├── types/
-│   └── review.ts                   # TypeScript type definitions
-└── App.tsx                         # Main application component
+```bash
+npm install
+npm start
 ```
 
-## 🔧 Setup Instructions
+Open [http://localhost:3000/dashboard](http://localhost:3000/dashboard).
 
-### Prerequisites
-- Node.js 16+ and npm
-- Git
+## Build
 
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd "Flex Living"
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start development server**
-   ```bash
-   npm start
-   ```
-
-4. **Access the application**
-   - Dashboard: http://localhost:3000/dashboard
-   - Property Pages: http://localhost:3000/property/{propertyId}
-
-### Available Scripts
-- `npm start` - Start development server
-- `npm run build` - Build for production
-- `npm test` - Run test suite
-- `npm run lint` - Run ESLint
-
-## 🔌 API Integration
-
-### Hostaway Reviews API
-
-**Endpoint**: `GET /api/reviews/hostaway`
-
-**Implementation**: 
-- Full integration with mock data fallback
-- Handles API authentication and rate limiting
-- Normalizes response data to internal format
-- Error handling and retry logic
-
-**Sample Response**:
-```json
-{
-  "status": "success",
-  "result": [
-    {
-      "id": 7453,
-      "type": "host-to-guest",
-      "status": "published",
-      "rating": null,
-      "publicReview": "Shane and family are wonderful! Would definitely host again :)",
-      "reviewCategory": [
-        {
-          "category": "cleanliness",
-          "rating": 10
-        }
-      ],
-      "submittedAt": "2020-08-21 22:45:14",
-      "guestName": "Shane Finkelstein",
-      "listingName": "2B N1 A - 29 Shoreditch Heights"
-    }
-  ]
-}
-```
-
-### Google Reviews Integration
-
-**Status**: ⚠️ **Limited Implementation**
-
-**Key Findings**:
-
-#### Limitations
-1. **Text Restrictions**: Google Places API only provides ~200 characters per review
-2. **Review Count**: Maximum 5 most recent reviews per location
-3. **No Categories**: No category-specific ratings available
-4. **Rate Limiting**: 100 requests per 100 seconds per user
-5. **Business Verification**: Full reviews require Google My Business API access
-
-#### Alternative Solutions
-1. **Google My Business API** (Recommended)
-   - Requires business owner verification
-   - Provides full review text and business insights
-   - Better rate limits and data quality
-
-2. **Third-party Services**
-   - ReviewTrackers, Podium, BirdEye
-   - Aggregate multiple review sources
-   - Professional review management features
-
-3. **Direct Integration**
-   - Google Business Profile integration
-   - Manual review collection workflows
-
-#### Implementation
-```typescript
-// Google Reviews Service (limited)
-const googleService = new GoogleReviewsService();
-const reviews = await googleService.getPropertyReviews(propertyName);
-
-// Integration status
-const integrationInfo = googleService.getIntegrationInfo();
-console.log(integrationInfo.limitations);
-```
-
-**Recommendation**: For production use, implement Google My Business API integration or partner with a dedicated review management platform.
-
-## 🎨 Design System
-
-### Color Palette
-```css
-:root {
-  --primary-color: #2563eb;     /* Primary blue */
-  --primary-hover: #1d4ed8;     /* Darker blue for interactions */
-  --secondary-color: #64748b;   /* Secondary gray */
-  --success-color: #10b981;     /* Success green */
-  --warning-color: #f59e0b;     /* Warning orange */
-  --error-color: #ef4444;       /* Error red */
-  --background-color: #f8fafc;  /* Light background */
-  --surface-color: #ffffff;     /* Card/surface white */
-  --border-color: #e2e8f0;      /* Border gray */
-  --text-primary: #1e293b;      /* Primary text */
-  --text-secondary: #64748b;    /* Secondary text */
-  --text-muted: #94a3b8;        /* Muted text */
-}
-```
-
-### Typography Scale
-- **H1**: 2.25rem (36px) - Page titles
-- **H2**: 1.875rem (30px) - Section headers
-- **H3**: 1.5rem (24px) - Subsection headers
-- **H4**: 1.25rem (20px) - Card titles
-- **Body**: 1rem (16px) - Default text
-- **Small**: 0.875rem (14px) - Secondary text
-
-
-## 🧪 Testing Strategy
-
-### Unit Tests
-- Component rendering and behavior
-- Service layer functionality
-- Data normalization logic
-- Error handling scenarios
-
-### Integration Tests
-- API integration workflows
-- State management operations
-- User interaction flows
-- Cross-component communication
-
-### E2E Tests
-- Complete user workflows
-- Dashboard navigation
-- Review selection process
-- Property page display
-
-## 🚀 Deployment
-
-### Production Build
 ```bash
 npm run build
 ```
 
-### Environment Variables
+The production build goes to `build/`. `vercel.json` rewrites all routes to `index.html` so deep links work on Vercel.
+
+Vercel runs `CI=true npm run build`, which turns warnings into errors. The project now builds cleanly with `CI=true`, so no Vercel environment override is needed.
+
+## Environment variables
+
 ```env
 REACT_APP_HOSTAWAY_API_KEY=your_api_key_here
-REACT_APP_HOSTAWAY_ACCOUNT_ID=61148
-REACT_APP_GOOGLE_PLACES_API_KEY=your_google_api_key_here
 ```
 
-### Deployment Options
-- **Vercel** (Recommended)
+Without a key, the app uses the built-in Ugandan sample reviews.
 
-## 📄 License
+## How the AI layer works
 
-This project is proprietary software developed for Flex Living. All rights reserved.
+- `analyzeSentiment()` scores review text with a positive and negative word list.
+- `getThemes()` matches text to guest drivers such as Wi-Fi, power backup, water, security, breakfast, road access, and staff.
+- `generateReply(review, tone)` writes a host reply using the review score, guest name, property, and weak or strong categories.
+- `askGuestData(question, reviews)` detects intent (district, region, driver, praise or complaint) and answers with counts, average score, and quoted reviews.
+- `getRiskAlerts(reviews, properties)` flags category scores under 8.5 and negative reviews, with an action for each.
 
----
+## Project structure
 
-**Built with ❤️ for Flex Living property management**
+```
+src/
+├── components/
+│   ├── Dashboard/        # Header, guest intelligence, AI copilot, property cards, filters, reviews
+│   ├── PropertyPage/     # Public review page for one property
+│   └── common/           # RatingDisplay, LoadingSpinner, ErrorMessage
+├── contexts/             # ReviewsContext, ThemeContext
+├── services/             # Hostaway, API, Google, AI
+└── types/                # Review and filter types
+```
+
+## License
+
+MIT

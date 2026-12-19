@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Filter, X, Calendar, Star, Building, Tag } from 'lucide-react';
 import { useReviews } from '../../contexts/ReviewsContext';
-import { ReviewFilters as IReviewFilters } from '../../types/review';
 
 const ReviewFilters: React.FC = () => {
   const { state, setFilters, resetFilters } = useReviews();
@@ -90,7 +89,7 @@ const ReviewFilters: React.FC = () => {
   const hasActiveFilters = getActiveFiltersCount() > 0;
 
   return (
-    <div className="review-filters card">
+    <div className="review-filters card" data-reveal>
       <div className="card__header">
         <div className="review-filters__header">
           <div className="review-filters__title">
@@ -103,17 +102,21 @@ const ReviewFilters: React.FC = () => {
           
           <div className="review-filters__actions">
             <button
+              type="button"
               className="btn btn--secondary btn--sm"
               onClick={() => setIsExpanded(!isExpanded)}
+              aria-expanded={isExpanded}
             >
               {isExpanded ? 'Collapse' : 'Expand'}
             </button>
             
             {hasActiveFilters && (
               <button
+                type="button"
                 className="btn btn--icon btn--sm"
                 onClick={resetFilters}
                 title="Clear all filters"
+                aria-label="Clear all filters"
               >
                 <X />
               </button>

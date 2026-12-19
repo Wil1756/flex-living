@@ -201,6 +201,7 @@ export const ReviewsProvider: React.FC<ReviewsProviderProps> = ({ children }) =>
   // Load initial data
   useEffect(() => {
     fetchReviews();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Update dependent data when reviews change
@@ -209,6 +210,7 @@ export const ReviewsProvider: React.FC<ReviewsProviderProps> = ({ children }) =>
       fetchSelectedReviews();
       fetchPropertyPerformance();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.reviews]);
 
   const contextValue: ReviewsContextType = {

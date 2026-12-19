@@ -17,17 +17,6 @@ interface GooglePlaceReview {
   time: number; 
 }
 
-interface GooglePlaceDetailsResponse {
-  result: {
-    place_id: string;
-    name: string;
-    rating: number;
-    reviews: GooglePlaceReview[];
-    user_ratings_total: number;
-  };
-  status: string;
-}
-
 export class GoogleReviewsService {
   private static instance: GoogleReviewsService;
   
@@ -44,18 +33,9 @@ export class GoogleReviewsService {
    * Search for a place to get its place_id
    */
   public async searchPlace(query: string): Promise<string | null> {
-    try {
-      // const response = await fetch(
-      //   `${GOOGLE_PLACES_CONFIG.baseUrl}/textsearch/json?query=${encodeURIComponent(query)}&key=${GOOGLE_PLACES_CONFIG.apiKey}`
-      // );
-      
-      // For demo purposes, return a mock place_id
-      // console.log(`Searching place: ${query}`);
-      return 'ChIJN1t_tDeuEmsRUsoyG83frY4'; // Mock place_id for demo
-    } catch (error) {
-      console.error('Error searching for place:', error);
-      return null;
-    }
+    // For demo purposes, return a mock place_id for the searched place.
+    console.log(`Searching place: ${query}`);
+    return 'ChIJN1t_tDeuEmsRUsoyG83frY4';
   }
 
   /**
