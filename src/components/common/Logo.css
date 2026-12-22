@@ -31,15 +31,21 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #14110c;
+  white-space: nowrap;
 }
 
-.brand-logo__country {
+.brand-logo__dot {
+  color: #c40000;
+}
+
+.brand-logo__tagline {
   margin-top: 0.2rem;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #c40000;
 }
 
@@ -47,7 +53,11 @@
   color: #fbf6ea;
 }
 
-.brand-logo--light .brand-logo__country {
+.brand-logo--light .brand-logo__dot {
+  color: #fcdc04;
+}
+
+.brand-logo--light .brand-logo__tagline {
   color: #fcdc04;
 }
 

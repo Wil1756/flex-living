@@ -1,4 +1,4 @@
-/* The Flex Uganda landing page: pearl cream, flag black, golden yellow and red */
+/* Pearl Living Uganda landing page: pearl cream, flag black, golden yellow and red */
 .home {
   --ug-black: #14110c;
   --ug-ink: #1f1a13;
@@ -1816,7 +1816,12 @@
   }
 
   .brand-logo__name {
-    font-size: 1.05rem;
+    font-size: 1.3rem;
+  }
+
+  .brand-logo__mark {
+    width: 2.35rem;
+    height: 2.35rem;
   }
 
   .home-hero {

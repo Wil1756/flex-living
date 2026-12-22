@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pearl Living — Brand &amp; Marketing Kit</title>
+    <meta
+      name="description"
+      content="Pearl Living brand and marketing kit: logo, colours, typography, voice and campaign designs for the Pearl of Africa."
+    />
+    <link rel="icon" href="/logo-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pearl: #fbf6ea;
+        --paper: #fffdf7;
+        --ink: #14110c;
+        --ink-soft: #3c3324;
+        --muted: #8a7d5e;
+        --line: #e6dcc4;
+        --gold: #e0a800;
+        --gold-bright: #fcdc04;
+        --gold-deep: #b88900;
+        --red: #d90000;
+        --red-deep: #a80000;
+        --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --text: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--pearl);
+        color: var(--ink);
+        font-family: var(--text);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      /* Top bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(251, 246, 234, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 0;
+      }
+      .lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+      .lockup img {
+        width: 46px;
+        height: 46px;
+      }
+      .lockup__name {
+        font-family: var(--display);
+        font-size: 1.55rem;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+      .lockup__name i {
+        font-style: normal;
+        color: var(--red);
+      }
+      .lockup__tag {
+        display: block;
+        font-size: 0.56rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .topnav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+        font-size: 0.86rem;
+        font-weight: 600;
+      }
+      .topnav a {
+        text-decoration: none;
+        color: var(--ink-soft);
+      }
+      .topnav a:hover {
+        color: var(--red);
+      }
+
+      /* Cover */
+      .cover {
+        position: relative;
+        overflow: hidden;
+        background: var(--ink);
+        color: var(--pearl);
+        padding: 88px 0 96px;
+      }
+      .cover::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(720px 460px at 86% 12%, rgba(252, 220, 4, 0.28), transparent 62%),
+          radial-gradient(640px 480px at 8% 96%, rgba(217, 0, 0, 0.34), transparent 60%);
+        pointer-events: none;
+      }
+      .cover__grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .eyebrow {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin: 0 0 18px;
+      }
+      .eyebrow--red {
+        color: var(--red);
+      }
+      .cover h1 {
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: clamp(2.8rem, 6vw, 4.9rem);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        margin: 0 0 22px;
+      }
+      .cover h1 em {
+        font-style: italic;
+        color: var(--gold-bright);
+      }
+      .cover__lead {
+        font-size: 1.08rem;
+        color: rgba(251, 246, 234, 0.76);
+        max-width: 46ch;
+        margin: 0 0 32px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(251, 246, 234, 0.24);
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+      .chip::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--gold-bright);
+      }
+      .cover__mark {
+        justify-self: center;
+        width: min(360px, 100%);
+        border-radius: 36px;
+        background: var(--pearl);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45);
+        padding: 44px 32px 38px;
+        color: var(--ink);
+      }
+      .cover__mark img {
+        width: 58%;
+        max-width: 190px;
+        margin-bottom: 22px;
+      }
+      .cover__wordmark {
+        font-family: var(--display);
+        font-size: clamp(2rem, 3.4vw, 2.6rem);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+      .cover__wordmark i {
+        font-style: normal;
+        color: var(--red);
+      }
+      .cover__tag {
+        margin-top: 10px;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* Sections */
+      .section {
+        padding: 86px 0;
+      }
+      .section--paper {
+        background: var(--paper);
+      }
+      .section__head {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 46px;
+      }
+      .section__head h2 {
+        font-family: var(--display);
+        font-size: clamp(2rem, 3.6vw, 2.9rem);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1.04;
+        margin: 0;
+      }
+      .section__head h2 em {
+        font-style: italic;
+        color: var(--red);
+      }
+      .section__head p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 1rem;
+        max-width: 54ch;
+      }
+      .num {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin: 0 0 12px;
+      }
+
+      /* Brand idea */
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      .pillar {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 26px 24px;
+      }
+      .pillar__n {
+        font-family: var(--display);
+        font-size: 1.1rem;
+        color: var(--red);
+        font-weight: 600;
+      }
+      .pillar h3 {
+        font-family: var(--display);
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 12px 0 8px;
+      }
+      .pillar p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+
+      /* Logo system */
+      .logo-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 18px;
+      }
+      .logo-tile {
+        border-radius: 24px;
+        padding: 42px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 34px;
+        min-height: 250px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .logo-tile--ink {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--pearl);
+      }
+      .logo-tile__label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .logo-tile--ink .logo-tile__label {
+        color: rgba(251, 246, 234, 0.6);
+      }
+      .logo-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .logo-lockup img {
+        width: 64px;
+        height: 64px;
+      }
+      .logo-lockup__name {
+        font-family: var(--display);
+        font-size: 2.1rem;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .logo-lockup__name i {
+        font-style: normal;
+        color: var(--red);
+      }
+      .logo-lockup__tag {
+        display: block;
+        font-size: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+      .logo-tile--ink .logo-lockup__name i {
+        color: var(--gold-bright);
+      }
+      .logo-tile--ink .logo-lockup__tag {
+        color: rgba(251, 246, 234, 0.62);
+      }
+      .logo-tile--ink img {
+        background: var(--pearl);
+        border-radius: 18px;
+        padding: 4px;
+      }
+      .logo-tile--cream {
+        background: var(--pearl);
+      }
+      .mark-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 26px;
+        flex-wrap: wrap;
+      }
+      .mark-frame {
+        border-radius: 24px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 18px;
+        display: grid;
+        place-items: center;
+      }
+      .mark-frame--ink {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      .mark-frame--round {
+        border-radius: 50%;
+      }
+      .mark-frame img {
+        display: block;
+      }
+      /* Colours */
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      .swatch {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .swatch__chip {
+        height: 132px;
+      }
+      .swatch__meta {
+        padding: 14px 16px 16px;
+      }
+      .swatch__meta strong {
+        display: block;
+        font-size: 0.92rem;
+      }
+      .swatch__meta span {
+        display: block;
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-top: 2px;
+        letter-spacing: 0.04em;
+      }
+      .swatch__meta em {
+        display: block;
+        font-style: normal;
+        font-size: 0.74rem;
+        color: var(--ink-soft);
+        margin-top: 8px;
+      }
+      .ratio {
+        display: flex;
+        height: 14px;
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 22px;
+      }
+      .ratio i:nth-child(1) { background: var(--pearl); flex: 50; }
+      .ratio i:nth-child(2) { background: var(--ink); flex: 25; }
+      .ratio i:nth-child(3) { background: var(--gold); flex: 17; }
+      .ratio i:nth-child(4) { background: var(--red); flex: 8; }
+
+      /* Type */
+      .type-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 18px;
+      }
+      .type-card {
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        padding: 34px;
+      }
+      .type-card__sample {
+        font-family: var(--display);
+        font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+        margin: 8px 0 18px;
+      }
+      .type-card__sample em {
+        color: var(--red);
+        font-style: italic;
+      }
+      .type-card--text .type-card__sample {
+        font-family: var(--text);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      }
+      .type-card__note {
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+      .type-scale {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .type-scale span {
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: var(--pearl);
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+
+      /* Marketing gallery */
+      .work {
+        background: var(--ink);
+        color: var(--pearl);
+      }
+      .work .section__head p {
+        color: rgba(251, 246, 234, 0.72);
+      }
+      .work .num {
+        color: var(--gold);
+      }
+      .work .section__head h2 em {
+        color: var(--gold-bright);
+      }
+      .work__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .work-card {
+        border-radius: 26px;
+        overflow: hidden;
+        background: #1b160e;
+        border: 1px solid rgba(251, 246, 234, 0.14);
+        display: flex;
+        flex-direction: column;
+      }
+      .work-card__stage {
+        padding: 26px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(520px 300px at 80% 0%, rgba(252, 220, 4, 0.14), transparent 60%),
+          #1b160e;
+      }
+      .work-card__cap {
+        padding: 18px 24px 22px;
+        border-top: 1px solid rgba(251, 246, 234, 0.1);
+      }
+      .work-card__cap strong {
+        display: block;
+        font-family: var(--display);
+        font-size: 1.12rem;
+        letter-spacing: -0.01em;
+      }
+      .work-card__cap span {
+        display: block;
+        font-size: 0.82rem;
+        color: rgba(251, 246, 234, 0.64);
+        margin-top: 3px;
+      }
+
+      /* Social square */
+      .post {
+        width: min(100%, 440px);
+        aspect-ratio: 1;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        background: var(--ink);
+        color: var(--pearl);
+        container-type: inline-size;
+      }
+      .post__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .post__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(20, 17, 12, 0.55) 0%, rgba(20, 17, 12, 0.18) 42%, rgba(20, 17, 12, 0.88) 100%);
+      }
+      .post__top {
+        position: absolute;
+        top: 6.4cqw;
+        left: 6.4cqw;
+        right: 6.4cqw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 2.6cqw;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .post__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 2cqw;
+        font-family: var(--display);
+        font-size: 4.4cqw;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        text-transform: none;
+      }
+      .post__brand img {
+        width: 8cqw;
+        height: 8cqw;
+        border-radius: 1.8cqw;
+        background: var(--pearl);
+        padding: 0.5cqw;
+      }
+      .post__brand i {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .post__body {
+        position: absolute;
+        left: 6.4cqw;
+        right: 6.4cqw;
+        bottom: 6.4cqw;
+      }
+      .post__body h3 {
+        font-family: var(--display);
+        font-size: 12.5cqw;
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        margin: 0 0 3.4cqw;
+      }
+      .post__body h3 em {
+        font-style: italic;
+        color: var(--gold-bright);
+      }
+      .post__body p {
+        font-size: 3.1cqw;
+        color: rgba(251, 246, 234, 0.82);
+        margin: 0 0 4cqw;
+      }
+      .post__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.6cqw;
+        background: var(--gold-bright);
+        color: var(--ink);
+        font-size: 2.9cqw;
+        font-weight: 700;
+        padding: 2.4cqw 4.2cqw;
+        border-radius: 999px;
+        text-decoration: none;
+      }
+
+      /* Story 9:16 */
+      .story {
+        width: min(100%, 235px);
+        aspect-ratio: 9 / 16;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        background: var(--paper);
+        color: var(--ink);
+        container-type: inline-size;
+      }
+      .story__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .story__scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(20, 17, 12, 0.15) 0%, rgba(20, 17, 12, 0.05) 34%, rgba(251, 246, 234, 0.97) 72%);
+      }
+      .story__brand {
+        position: absolute;
+        top: 6cqw;
+        left: 6cqw;
+        display: inline-flex;
+        align-items: center;
+        gap: 2.4cqw;
+        background: var(--pearl);
+        padding: 2.2cqw 4cqw;
+        border-radius: 999px;
+        font-family: var(--display);
+        font-size: 5cqw;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .story__brand img {
+        width: 7.5cqw;
+        height: 7.5cqw;
+      }
+      .story__brand i {
+        font-style: normal;
+        color: var(--red);
+      }
+      .story__body {
+        position: absolute;
+        left: 6cqw;
+        right: 6cqw;
+        bottom: 6cqw;
+      }
+      .story__body h3 {
+        font-family: var(--display);
+        font-size: 13cqw;
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        margin: 0 0 3cqw;
+      }
+      .story__body h3 em {
+        font-style: italic;
+        color: var(--red);
+      }
+      .story__body p {
+        font-size: 4.2cqw;
+        color: var(--ink-soft);
+        margin: 0 0 4cqw;
+      }
+      .story__cta {
+        display: inline-flex;
+        background: var(--ink);
+        color: var(--pearl);
+        font-size: 4cqw;
+        font-weight: 700;
+        padding: 3cqw 5cqw;
+        border-radius: 999px;
+      }
+      .story__band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1.8cqw;
+        background: linear-gradient(90deg, var(--ink) 0 33%, var(--gold-bright) 33% 66%, var(--red) 66% 100%);
+      }
+
+      /* Email banner */
+      .email {
+        width: min(100%, 560px);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        container-type: inline-size;
+      }
+      .email__hero {
+        position: relative;
+        height: 220px;
+        overflow: hidden;
+      }
+      .email__hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .email__hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(20, 17, 12, 0.2), rgba(20, 17, 12, 0.72));
+      }
+      .email__hero-copy {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        bottom: 20px;
+        z-index: 1;
+        color: var(--pearl);
+      }
+      .email__hero-copy span {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+      }
+      .email__hero-copy h3 {
+        font-family: var(--display);
+        font-size: 1.8rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin: 6px 0 0;
+      }
+      .email__hero-copy h3 em {
+        font-style: italic;
+        color: var(--gold-bright);
+      }
+      .email__body {
+        padding: 22px 24px 24px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: center;
+        font-size: 0.86rem;
+        color: var(--ink-soft);
+      }
+      .email__body strong {
+        display: block;
+        color: var(--ink);
+        font-family: var(--display);
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
+        margin-bottom: 3px;
+      }
+      .email__btn {
+        background: var(--red);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 11px 18px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      /* Billboard */
+      .billboard {
+        width: min(100%, 560px);
+        aspect-ratio: 16 / 9;
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        background: var(--ink);
+        color: var(--pearl);
+        container-type: inline-size;
+      }
+      .billboard__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.62;
+      }
+      .billboard__grad {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(20, 17, 12, 0.94) 0%, rgba(20, 17, 12, 0.64) 58%, rgba(20, 17, 12, 0.2) 100%);
+      }
+      .billboard__content {
+        position: absolute;
+        inset: 0;
+        padding: 5cqw 6cqw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .billboard__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 2cqw;
+        font-family: var(--display);
+        font-size: 4.6cqw;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      .billboard__brand img {
+        width: 7.4cqw;
+        height: 7.4cqw;
+        background: var(--pearl);
+        border-radius: 1.6cqw;
+        padding: 0.4cqw;
+      }
+      .billboard__brand i {
+        font-style: normal;
+        color: var(--gold-bright);
+      }
+      .billboard__content h3 {
+        font-family: var(--display);
+        font-size: 10.4cqw;
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        margin: 0;
+        max-width: 72%;
+      }
+      .billboard__content h3 em {
+        font-style: italic;
+        color: var(--gold-bright);
+      }
+      .billboard__foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 2.6cqw;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(251, 246, 234, 0.82);
+      }
+      .billboard__foot span:last-child {
+        color: var(--gold-bright);
+      }
+      .billboard__band {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1.4cqw;
+        background: linear-gradient(90deg, var(--gold-bright) 0 50%, var(--red) 50% 100%);
+      }
+
+      /* Key card */
+      .keycard {
+        width: min(100%, 420px);
+        aspect-ratio: 1.586;
+        border-radius: 18px;
+        position: relative;
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        container-type: inline-size;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      }
+      .keycard__band {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2.2cqw;
+        background: linear-gradient(90deg, var(--ink) 0 33%, var(--gold-bright) 33% 66%, var(--red) 66% 100%);
+      }
+      .keycard__inner {
+        position: absolute;
+        inset: 0;
+        padding: 8cqw 7cqw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .keycard__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 2.4cqw;
+        font-family: var(--display);
+        font-size: 6cqw;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+      }
+      .keycard__brand img {
+        width: 9cqw;
+        height: 9cqw;
+      }
+      .keycard__brand i {
+        font-style: normal;
+        color: var(--red);
+      }
+      .keycard__label {
+        font-size: 2.7cqw;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .keycard__room {
+        font-family: var(--display);
+        font-size: 10cqw;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        margin-top: 1cqw;
+      }
+      .keycard__foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 2.8cqw;
+        color: var(--ink-soft);
+      }
+      .keycard__foot strong {
+        display: block;
+        color: var(--ink);
+        font-size: 3.3cqw;
+      }
+
+      /* Voice */
+      .voice-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .voice {
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        padding: 28px 26px;
+      }
+      .voice h3 {
+        font-family: var(--display);
+        font-size: 1.32rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin: 0 0 10px;
+      }
+      .voice p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .lines {
+        margin-top: 18px;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        padding: 30px 32px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px 34px;
+      }
+      .lines div {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-family: var(--display);
+        font-size: 1.18rem;
+        letter-spacing: -0.01em;
+      }
+      .lines div:nth-last-child(-n + 2) {
+        border-bottom: 0;
+      }
+      .lines div span {
+        display: block;
+        font-family: var(--text);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 3px;
+      }
+
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .rule {
+        border-radius: 22px;
+        padding: 26px 28px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+      .rule h3 {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin: 0 0 12px;
+      }
+      .rule--do h3 {
+        color: #1c7a3a;
+      }
+      .rule--dont h3 {
+        color: var(--red);
+      }
+      .rule ul {
+        margin: 0;
+        padding: 0 0 0 18px;
+        display: grid;
+        gap: 8px;
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+      }
+
+      .footer {
+        background: var(--ink);
+        color: var(--pearl);
+        padding: 46px 0 54px;
+      }
+      .footer__inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.84rem;
+        color: rgba(251, 246, 234, 0.7);
+      }
+      .footer .lockup__name {
+        color: var(--pearl);
+      }
+      .footer .lockup__name i {
+        color: var(--gold-bright);
+      }
+      .footer .lockup__tag {
+        color: rgba(251, 246, 234, 0.62);
+      }
+      .footer__flag {
+        display: inline-flex;
+        gap: 4px;
+      }
+      .footer__flag i {
+        width: 26px;
+        height: 8px;
+        border-radius: 2px;
+      }
+      .footer__flag i:nth-child(1) {
+        background: var(--ink);
+        border: 1px solid rgba(251, 246, 234, 0.4);
+      }
+      .footer__flag i:nth-child(2) { background: var(--gold-bright); }
+      .footer__flag i:nth-child(3) { background: var(--red); }
+
+      @media (max-width: 900px) {
+        .cover__grid,
+        .section__head,
+        .logo-grid,
+        .type-grid,
+        .work__grid {
+          grid-template-columns: 1fr;
+        }
+        .pillars,
+        .palette {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .voice-grid {
+          grid-template-columns: 1fr;
+        }
+        .topnav {
+          display: none;
+        }
+        .cover__mark {
+          width: min(260px, 70%);
+        }
+      }
+      @media (max-width: 600px) {
+        .palette {
+          grid-template-columns: 1fr;
+        }
+        .pillars {
+          grid-template-columns: 1fr;
+        }
+        .lines,
+        .rules,
+        .email__body {
+          grid-template-columns: 1fr;
+        }
+        .lines div:nth-last-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a href="#top" class="lockup">
+          <img src="/logo-mark.svg" alt="" />
+          <span>
+            <span class="lockup__name">Pearl Living<i>.</i></span>
+            <span class="lockup__tag">Stays in the Pearl of Africa</span>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="Kit sections">
+          <a href="#idea">Brand idea</a>
+          <a href="#logo">Logo</a>
+          <a href="#colours">Colours</a>
+          <a href="#type">Type</a>
+          <a href="#marketing">Marketing</a>
+          <a href="#voice">Voice</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- COVER -->
+      <section class="cover">
+        <div class="wrap cover__grid">
+          <div>
+            <p class="eyebrow">Brand &amp; marketing kit · 2026</p>
+            <h1>Stay a night,<br />a month, or <em>a life.</em></h1>
+            <p class="cover__lead">
+              Pearl Living is the warm, reliable home base for travellers, teams and long-stay guests across
+              Uganda. One brand, 13 districts, ready from the moment you land.
+            </p>
+            <div class="chips">
+              <span class="chip">Hand-picked homes</span>
+              <span class="chip">Self check-in</span>
+              <span class="chip">Backup power</span>
+              <span class="chip">24/7 local team</span>
+            </div>
+          </div>
+          <div class="cover__mark">
+            <img src="/logo-mark.svg" alt="Pearl Living logo mark" />
+            <span class="cover__wordmark">Pearl Living<i>.</i></span>
+            <span class="cover__tag">Stays in the Pearl of Africa</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- IDEA -->
+      <section class="section" id="idea">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="num">01 — Brand idea</p>
+              <h2>A home in the <em>Pearl of Africa</em></h2>
+            </div>
+            <p>
+              Today's best hospitality brands sell a feeling, not a room. Pearl Living owns one clear idea:
+              the comfort of home, the ease of a hotel, and the pride of Uganda. The logo shows it at a
+              glance, and every campaign repeats it.
+            </p>
+          </div>
+          <div class="pillars">
+            <article class="pillar">
+              <span class="pillar__n">01</span>
+              <h3>Warm welcome</h3>
+              <p>We greet guests like family and answer any hour, on WhatsApp or in person.</p>
+            </article>
+            <article class="pillar">
+              <span class="pillar__n">02</span>
+              <h3>Ready from day one</h3>
+              <p>Power that stays on, fast Wi-Fi, hot water, linens and a full kitchen.</p>
+            </article>
+            <article class="pillar">
+              <span class="pillar__n">03</span>
+              <h3>Proudly Ugandan</h3>
+              <p>Local homes, local team, local colour. The pearl sun and the flag colours lead the brand.</p>
+            </article>
+            <article class="pillar">
+              <span class="pillar__n">04</span>
+              <h3>Smart value</h3>
+              <p>Book direct and stay longer for less. Up to 38% off long stays.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGO -->
+      <section class="section section--paper" id="logo">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="num">02 — Logo system</p>
+              <h2>A mark that <em>sells the stay</em></h2>
+            </div>
+            <p>
+              The mark keeps the current logo: a cream house, a golden pearl sun and a red band on flag black.
+              It says home, Uganda, warmth and premium, even at 16 pixels.
+            </p>
+          </div>
+
+          <div class="logo-grid">
+            <div class="logo-tile">
+              <span class="logo-tile__label">Primary lockup · light</span>
+              <div class="logo-lockup">
+                <img src="/logo-mark.svg" alt="" />
+                <span>
+                  <span class="logo-lockup__name">Pearl Living<i>.</i></span>
+                  <span class="logo-lockup__tag">Stays in the Pearl of Africa</span>
+                </span>
+              </div>
+            </div>
+            <div class="logo-tile logo-tile--ink">
+              <span class="logo-tile__label">Reverse lockup · dark</span>
+              <div class="logo-lockup">
+                <img src="/logo-mark.svg" alt="" />
+                <span>
+                  <span class="logo-lockup__name">Pearl Living<i>.</i></span>
+                  <span class="logo-lockup__tag">Stays in the Pearl of Africa</span>
+                </span>
+              </div>
+            </div>
+            <div class="logo-tile logo-tile--cream">
+              <span class="logo-tile__label">Mark · app icon · favicon</span>
+              <div class="mark-row">
+                <span class="mark-frame mark-frame--round" style="padding: 14px">
+                  <img src="/logo-mark.svg" alt="" width="96" />
+                </span>
+                <span class="mark-frame" style="border-radius: 22px; padding: 12px">
+                  <img src="/logo-mark.svg" alt="" width="64" />
+                </span>
+                <span class="mark-frame mark-frame--round" style="padding: 6px">
+                  <img src="/logo-mark.svg" alt="" width="28" />
+                </span>
+              </div>
+            </div>
+            <div class="logo-tile">
+              <span class="logo-tile__label">Construction</span>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft)">
+                The house is the hero. The golden sun is the pearl. The red band grounds it. Keep clear space
+                equal to the pearl across all sides.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- COLOURS -->
+      <section class="section" id="colours">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="num">03 — Colour</p>
+              <h2>The colours of the <em>Pearl of Africa</em></h2>
+            </div>
+            <p>
+              Pearl cream for calm space. Flag black for confidence. Golden yellow for warmth and value. A
+              sharp red for action. Use the 50 / 25 / 17 / 8 mix below so the brand stays bold and balanced.
+            </p>
+          </div>
+          <div class="palette">
+            <div class="swatch">
+              <div class="swatch__chip" style="background: #fbf6ea"></div>
+              <div class="swatch__meta">
+                <strong>Pearl Cream</strong>
+                <span>#FBF6EA · RGB 251 246 234</span>
+                <em>Backgrounds, cards, calm space</em>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch__chip" style="background: #14110c"></div>
+              <div class="swatch__meta">
+                <strong>Flag Black</strong>
+                <span>#14110C · RGB 20 17 12</span>
+                <em>Type, headers, strong sections</em>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch__chip" style="background: #e0a800"></div>
+              <div class="swatch__meta">
+                <strong>Golden Yellow</strong>
+                <span>#E0A800 · RGB 224 168 0</span>
+                <em>Sun, highlights, offers</em>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch__chip" style="background: #fcdc04"></div>
+              <div class="swatch__meta">
+                <strong>Bright Gold</strong>
+                <span>#FCDC04 · RGB 252 220 4</span>
+                <em>Accent on dark surfaces</em>
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch__chip" style="background: #d90000"></div>
+              <div class="swatch__meta">
+                <strong>Flag Red</strong>
+                <span>#D90000 · RGB 217 0 0</span>
+                <em>Buttons, bands, calls to action</em>
+              </div>
+            </div>
+          </div>
+          <div class="ratio" aria-label="Colour ratio: 50% cream, 25% black, 17% gold, 8% red">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- TYPE -->
+      <section class="section section--paper" id="type">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="num">04 — Typography</p>
+              <h2>Warm serif. <em>Clear sans.</em></h2>
+            </div>
+            <p>
+              Fraunces carries the feeling: warm, a little editorial, never stiff. Inter does the work: clear
+              prices, forms and labels on any screen.
+            </p>
+          </div>
+          <div class="type-grid">
+            <div class="type-card">
+              <p class="num">Display · Fraunces</p>
+              <p class="type-card__sample">Where will your <em>next home</em> be?</p>
+              <p class="type-card__note">
+                Use for headlines and pull quotes. Mix roman with italic and italic gold for one key word.
+              </p>
+              <div class="type-scale">
+                <span>600 · Tight -4%</span>
+                <span>Italic accent</span>
+                <span>Sentence case</span>
+              </div>
+            </div>
+            <div class="type-card type-card--text">
+              <p class="num">Text · Inter</p>
+              <p class="type-card__sample">Book direct. Stay longer. Save up to 38%.</p>
+              <p class="type-card__note">
+                Use for body copy, buttons, prices and forms. Medium and bold weights carry actions.
+              </p>
+              <div class="type-scale">
+                <span>400 body</span>
+                <span>600 emphasis</span>
+                <span>700 buttons</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARKETING -->
+      <section class="section work" id="marketing">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="num">05 — Marketing</p>
+              <h2>Campaign designs <em>ready to run</em></h2>
+            </div>
+            <p>
+              One idea, many places. Every asset leads with the mark, a clear promise and one action. Swap the
+              photo and the district, and the campaign works in any market.
+            </p>
+          </div>
+
+          <div class="work__grid">
+            <!-- Social square -->
+            <article class="work-card">
+              <div class="work-card__stage">
+                <div class="post">
+                  <img class="post__img" src="/images/hero-uganda.jpg" alt="" />
+                  <div class="post__scrim"></div>
+                  <div class="post__top">
+                    <span class="post__brand">
+                      <img src="/logo-mark.svg" alt="" />
+                      Pearl Living<i>.</i>
+                    </span>
+                    <span>Kampala · Uganda</span>
+                  </div>
+                  <div class="post__body">
+                    <h3>Your next <em>home</em> is in Uganda.</h3>
+                    <p>Hand-picked serviced apartments in 13 districts. Self check-in, backup power, 24/7 local team.</p>
+                    <span class="post__cta">Book direct → 5% off</span>
+                  </div>
+                </div>
+              </div>
+              <div class="work-card__cap">
+                <strong>Instagram / Facebook post</strong>
+                <span>1080 × 1080 · Launch campaign: “Your next home is in Uganda.”</span>
+              </div>
+            </article>
+
+            <!-- Story -->
+            <article class="work-card">
+              <div class="work-card__stage">
+                <div class="story">
+                  <img class="story__img" src="/images/stay-kololo.jpg" alt="" />
+                  <div class="story__scrim"></div>
+                  <span class="story__brand">
+                    <img src="/logo-mark.svg" alt="" />
+                    Pearl Living<i>.</i>
+                  </span>
+                  <div class="story__body">
+                    <h3>Stay longer, <em>save more.</em></h3>
+                    <p>Up to 38% off monthly stays. Bills, Wi-Fi and housekeeping included.</p>
+                    <span class="story__cta">See long stays</span>
+                  </div>
+                  <span class="story__band"></span>
+                </div>
+              </div>
+              <div class="work-card__cap">
+                <strong>Story / Reel cover</strong>
+                <span>1080 × 1920 · Long-stay offer for relocations and project teams.</span>
+              </div>
+            </article>
+
+            <!-- Email -->
+            <article class="work-card">
+              <div class="work-card__stage">
+                <div class="email">
+                  <div class="email__hero">
+                    <img src="/images/stay-jinja.jpg" alt="" />
+                    <div class="email__hero-copy">
+                      <span>Newsletter · Welcome</span>
+                      <h3>Join Pearl Living, get <em>5% off</em> your first stay.</h3>
+                    </div>
+                  </div>
+                  <div class="email__body">
+                    <div>
+                      <strong>New homes, first look.</strong>
+                      New apartments in Kampala, Entebbe, Jinja and beyond, sent once a month.
+                    </div>
+                    <span class="email__btn">Claim 5% off</span>
+                  </div>
+                </div>
+              </div>
+              <div class="work-card__cap">
+                <strong>Email header / newsletter</strong>
+                <span>600px wide · Welcome flow and monthly offers.</span>
+              </div>
+            </article>
+
+            <!-- Billboard -->
+            <article class="work-card">
+              <div class="work-card__stage">
+                <div class="billboard">
+                  <img class="billboard__img" src="/images/stay-kampala.jpg" alt="" />
+                  <div class="billboard__grad"></div>
+                  <div class="billboard__content">
+                    <span class="billboard__brand">
+                      <img src="/logo-mark.svg" alt="" />
+                      Pearl Living<i>.</i>
+                    </span>
+                    <h3>Land. Unlock. <em>Live.</em></h3>
+                    <div class="billboard__foot">
+                      <span>Stays in the Pearl of Africa</span>
+                      <span>pearlliving.ug</span>
+                    </div>
+                  </div>
+                  <span class="billboard__band"></span>
+                </div>
+              </div>
+              <div class="work-card__cap">
+                <strong>Outdoor / airport billboard</strong>
+                <span>16:9 · Arrivals campaign at Entebbe and Kampala.</span>
+              </div>
+            </article>
+
+            <!-- Key card -->
+            <article class="work-card">
+              <div class="work-card__stage">
+                <div class="keycard">
+                  <span class="keycard__band"></span>
+                  <div class="keycard__inner">
+                    <span class="keycard__brand">
+                      <img src="/logo-mark.svg" alt="" />
+                      Pearl Living<i>.</i>
+                    </span>
+                    <div>
+                      <span class="keycard__label">Welcome · Room</span>
+                      <div class="keycard__room">04</div>
+                    </div>
+                    <div class="keycard__foot">
+                      <span><strong>Kololo Heights</strong>Kampala · Uganda</span>
+                      <span><strong>24/7</strong>+256 700 000 000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="work-card__cap">
+                <strong>Guest key card / welcome card</strong>
+                <span>85.6 × 54 mm · In-room and check-in touchpoint.</span>
+              </div>
+            </article>
+
+            <!-- Poster / brochure -->
+            <article class="work-card">
+              <div class="work-card__stage">
+                <div class="post" style="background: var(--paper); color: var(--ink)">
+                  <div style="position: absolute; inset: 0; padding: 7cqw; display: flex; flex-direction: column; justify-content: space-between">
+                    <div style="display: flex; align-items: center; justify-content: space-between">
+                      <span class="post__brand" style="color: var(--ink)">
+                        <img src="/logo-mark.svg" alt="" />
+                        Pearl Living<i style="color: var(--red)">.</i>
+                      </span>
+                      <span style="font-size: 2.6cqw; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted)">Corporate housing</span>
+                    </div>
+                    <div>
+                      <h3 style="font-family: var(--display); font-size: 11.5cqw; font-weight: 600; line-height: 0.98; letter-spacing: -0.04em; margin: 0 0 3cqw">
+                        Housing for your team, <em style="color: var(--red)">simplified.</em>
+                      </h3>
+                      <p style="font-size: 3.1cqw; color: var(--ink-soft); margin: 0 0 4cqw">
+                        One partner. Any district. Ready when your people land.
+                      </p>
+                      <span class="post__cta" style="background: var(--ink); color: var(--pearl)">Talk to our team →</span>
+                    </div>
+                    <div style="display: flex; gap: 0.8cqw">
+                      <span style="flex: 1; height: 1.6cqw; border-radius: 99px; background: var(--ink)"></span>
+                      <span style="flex: 1; height: 1.6cqw; border-radius: 99px; background: var(--gold-bright)"></span>
+                      <span style="flex: 1; height: 1.6cqw; border-radius: 99px; background: var(--red)"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="work-card__cap">
+                <strong>B2B / corporate flyer</strong>
+                <span>1080 × 1080 · For NGOs, energy, tech and relocation partners.</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOICE -->
+      <section class="section" id="voice">
+        <div class="wrap">
+          <div class="section__head">
+            <div>
+              <p class="num">06 — Voice &amp; copy</p>
+              <h2>Speak like a <em>good host</em></h2>
+            </div>
+            <p>
+              Short sentences. Real facts. No filler. Promise only what we deliver, then make it easy to say
+              yes. Use “you” and “we”, and name the place.
+            </p>
+          </div>
+          <div class="voice-grid">
+            <article class="voice">
+              <h3>Warm</h3>
+              <p>“You are welcome here. Tell us when you land and we will have the lights on.”</p>
+            </article>
+            <article class="voice">
+              <h3>Clear</h3>
+              <p>“Backup power. Fast Wi-Fi. Hot water. Every home, every night.”</p>
+            </article>
+            <article class="voice">
+              <h3>Proud</h3>
+              <p>“Hand-picked homes, across the Pearl of Africa, run by a local team.”</p>
+            </article>
+          </div>
+
+          <div class="lines">
+            <div><span>Tagline</span>Where will your next home be?</div>
+            <div><span>Campaign line</span>Land. Unlock. Live.</div>
+            <div><span>Long stays</span>Stay longer, save more.</div>
+            <div><span>Corporate</span>Housing for your team, simplified.</div>
+            <div><span>Landlords</span>Rent every month, even when it is empty.</div>
+            <div><span>Newsletter</span>Join Pearl Living. Get 5% off your first stay.</div>
+          </div>
+
+          <div class="rules">
+            <div class="rule rule--do">
+              <h3>Do</h3>
+              <ul>
+                <li>Lead with the mark, one promise and one action.</li>
+                <li>Use real photos of Ugandan homes and places.</li>
+                <li>Keep cream as the calm base, with gold and red as accents.</li>
+                <li>Name the district, the price and the saving.</li>
+              </ul>
+            </div>
+            <div class="rule rule--dont">
+              <h3>Do not</h3>
+              <ul>
+                <li>Stretch, rotate, outline or recolour the mark.</li>
+                <li>Put the mark on a busy photo without a scrim.</li>
+                <li>Use more than two display fonts or add new colours.</li>
+                <li>Promise things the team cannot deliver.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <a href="#top" class="lockup">
+          <img src="/logo-mark.svg" alt="" style="background: var(--pearl); border-radius: 12px; padding: 4px" />
+          <span>
+            <span class="lockup__name">Pearl Living<i>.</i></span>
+            <span class="lockup__tag">Stays in the Pearl of Africa</span>
+          </span>
+        </a>
+        <span>Brand &amp; marketing kit · Version 1.0 · 2026 · <a href="/brand-kit-cover.html">Cover sheet</a></span>
+        <span class="footer__flag" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+    </footer>
+  </body>
+</html>
