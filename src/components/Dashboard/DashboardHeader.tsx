@@ -29,11 +29,11 @@ const DashboardHeader: React.FC = () => {
     <header className="dashboard-header">
       <div className="dashboard-header__content">
         <div className="dashboard-header__title" data-reveal="fade">
-          <Link to="/" className="dashboard-header__logo-link" aria-label="The Flex Uganda home">
-            <Logo compact />
+          <Link to="/" className="dashboard-header__logo-link" aria-label="Pearl Living Uganda home">
+            <Logo compact variant={isDark ? 'light' : 'dark'} />
           </Link>
           <div>
-            <p className="dashboard-header__eyebrow">The Flex Uganda · guest intelligence</p>
+            <p className="dashboard-header__eyebrow">Pearl Living Uganda · guest intelligence</p>
             <h1>Know your guest. Improve every stay.</h1>
             <p className="dashboard-header__subtitle">
               Reviews, sentiment, and infrastructure signals across your Ugandan properties.

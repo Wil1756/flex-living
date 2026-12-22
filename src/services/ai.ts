@@ -1,6 +1,6 @@
 import { NormalizedReview, PropertyPerformance } from '../types/review';
 
-// Local AI layer for Flex Living Uganda.
+// Local AI layer for Pearl Living Uganda.
 // It adds sentiment, theme detection, reply drafting, guest-data Q&A and risk
 // alerts without needing an external API key. The logic is deterministic.
 
@@ -145,9 +145,9 @@ export function generateReply(review: NormalizedReview, tone: 'warm' | 'professi
     if (sentiment === 'negative' || weakCategories.length > 0) {
       const issues = weakCategories.length > 0 ? weakCategories.slice(0, 2).join(' and ') : 'your stay';
       const praise = strongCategories.length > 0 ? ` We appreciate your kind words about ${strongCategories[0]}.` : '';
-      return `${thanks}${praise} We are sorry that ${issues} did not meet your expectations. The property manager has been notified and corrective action is in progress. We would welcome the chance to host you again. Kind regards, Flex Living Uganda team.`;
+      return `${thanks}${praise} We are sorry that ${issues} did not meet your expectations. The property manager has been notified and corrective action is in progress. We would welcome the chance to host you again. Kind regards, Pearl Living Uganda team.`;
     }
-    return `${thanks} We are pleased that you rated your stay ${review.overallRating.toFixed(1)}/10${strongCategories.length > 0 ? ` and that ${strongCategories.slice(0, 2).join(' and ')} met your expectations` : ''}. We look forward to welcoming you again. Kind regards, Flex Living Uganda team.`;
+    return `${thanks} We are pleased that you rated your stay ${review.overallRating.toFixed(1)}/10${strongCategories.length > 0 ? ` and that ${strongCategories.slice(0, 2).join(' and ')} met your expectations` : ''}. We look forward to welcoming you again. Kind regards, Pearl Living Uganda team.`;
   }
 
   // Warm tone.

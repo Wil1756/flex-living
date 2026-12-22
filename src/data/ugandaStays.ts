@@ -29,7 +29,7 @@ function stay(seed: StaySeed): UgandaStay {
   };
 }
 
-/** Hand-picked Flex Living stays across the Pearl of Africa. */
+/** Hand-picked Pearl Living stays across the Pearl of Africa. */
 export const UGANDA_STAYS: UgandaStay[] = [
   stay({
     name: 'Kololo Heights',

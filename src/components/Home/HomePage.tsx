@@ -38,7 +38,7 @@ import './HomePage.css';
 
 const NAV_LINKS = [
   { label: 'Stays', href: '#stays' },
-  { label: 'Why The Flex', href: '#why' },
+  { label: 'Why Pearl Living', href: '#why' },
   { label: 'Long stays', href: '#long-stays' },
   { label: 'Corporate', href: '#corporate' },
   { label: 'Landlords', href: '#landlords' },
@@ -67,7 +67,7 @@ const SiteHeader: React.FC = () => {
       </div>
 
       <div className="home-header__bar">
-        <Logo linkTo="/" />
+        <Logo linkTo="/" tagline />
 
         <nav className="home-nav" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
@@ -259,7 +259,7 @@ const TrustStrip: React.FC = () => {
   ];
 
   return (
-    <section className="home-trust" aria-label="Why guests choose The Flex">
+    <section className="home-trust" aria-label="Why guests choose Pearl Living">
       <div className="home-trust__inner">
         {items.map(({ icon: Icon, title, text }) => (
           <div className="home-trust__item" key={title}>
@@ -440,9 +440,9 @@ const WhySection: React.FC = () => {
       <div className="home-wrap">
         <div className="home-section__head home-section__head--dark">
           <div>
-            <p className="home-eyebrow">Why The Flex</p>
+            <p className="home-eyebrow">Why Pearl Living</p>
             <h2 id="why-title" className="home-title">
-              Live better with <em>The Flex</em>
+              Live better with <em>Pearl Living</em>
             </h2>
           </div>
           <p className="home-section__lead">
@@ -566,7 +566,7 @@ const Corporate: React.FC = () => (
       <div className="home-corporate__media">
         <img
           src="/spaces/flex-space.jpg"
-          alt="A calm workspace inside a Flex Living apartment"
+          alt="A calm workspace inside a Pearl Living apartment"
           loading="lazy"
         />
         <div className="home-corporate__card">
@@ -615,7 +615,7 @@ const Corporate: React.FC = () => (
           </li>
         </ul>
 
-        <a href="mailto:stay@theflex.ug" className="home-btn home-btn--red">
+        <a href="mailto:stay@pearlliving.ug" className="home-btn home-btn--red">
           Talk to our team
           <ArrowRight aria-hidden="true" />
         </a>
@@ -675,7 +675,7 @@ const Landlords: React.FC = () => (
           your property back with one month of notice.
         </p>
         <div className="home-landlords__actions">
-          <a href="mailto:landlords@theflex.ug" className="home-btn home-btn--yellow">
+          <a href="mailto:landlords@pearlliving.ug" className="home-btn home-btn--yellow">
             List your property
             <ArrowRight aria-hidden="true" />
           </a>
@@ -735,7 +735,7 @@ const Newsletter: React.FC = () => {
         <div>
           <p className="home-eyebrow home-eyebrow--ink">Newsletter</p>
           <h2 id="newsletter-title" className="home-title home-title--ink">
-            Join The Flex
+            Join Pearl Living
           </h2>
           <p className="home-newsletter__text">
             Sign up for new homes and exclusive offers, including <strong>5% off your first stay</strong>.
@@ -771,7 +771,7 @@ const Newsletter: React.FC = () => {
               />
               <button type="submit">Get 5% off</button>
             </div>
-            <small>By subscribing you agree to receive news from The Flex Uganda. Unsubscribe any time.</small>
+            <small>By subscribing you agree to receive news from Pearl Living Uganda. Unsubscribe any time.</small>
           </form>
         )}
       </div>
@@ -783,7 +783,7 @@ const SiteFooter: React.FC = () => (
   <footer className="home-footer">
     <div className="home-wrap home-footer__grid">
       <div className="home-footer__brand">
-        <Logo variant="light" />
+        <Logo variant="light" tagline />
         <p>
           Hand-picked serviced apartments across the Pearl of Africa. Stay for a night or a year, and feel at
           home from the first step inside.
@@ -806,23 +806,24 @@ const SiteFooter: React.FC = () => (
 
       <div className="home-footer__col">
         <h3>Company</h3>
-        <a href="#why">Why The Flex</a>
+        <a href="#why">Why Pearl Living</a>
         <a href="#long-stays">Long stays</a>
         <a href="#corporate">Corporate housing</a>
         <a href="#landlords">Landlords</a>
+        <a href="/brand-kit.html">Brand &amp; marketing kit</a>
       </div>
 
       <div className="home-footer__col">
         <h3>Guests</h3>
         <Link to="/dashboard">Guest dashboard</Link>
-        <a href="mailto:stay@theflex.ug">stay@theflex.ug</a>
+        <a href="mailto:stay@pearlliving.ug">stay@pearlliving.ug</a>
         <a href="tel:+256700000000">+256 700 000 000</a>
         <span>Kampala · Uganda</span>
       </div>
     </div>
 
     <div className="home-wrap home-footer__bottom">
-      <span>© 2026 The Flex Uganda. All rights reserved.</span>
+      <span>© 2026 Pearl Living Uganda. All rights reserved.</span>
       <span>Made with warmth in the Pearl of Africa.</span>
     </div>
     <div className="home-footer__stripe" aria-hidden="true">

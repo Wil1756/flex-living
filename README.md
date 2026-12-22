@@ -1,12 +1,12 @@
-# The Flex Uganda — Stays & Guest Intelligence
+# Pearl Living Uganda — Stays & Guest Intelligence
 
-A booking site and guest reviews dashboard for hand-picked Flex Living stays across Uganda, in the colours of the Pearl of Africa: pearl cream, flag black, golden yellow and red. The public site at `/` follows the layout of [theflex.global](https://theflex.global/) and is localised for Uganda. The guest dashboard at `/dashboard` helps property managers read, filter, and publish guest reviews, track sentiment and infrastructure signals, use AI tools, and share a public review page for each property.
+A booking site and guest reviews dashboard for hand-picked Pearl Living stays across Uganda, in the colours of the Pearl of Africa: pearl cream, flag black, golden yellow and red. The public site at `/` follows the layout of [theflex.global](https://theflex.global/) and is localised for Uganda. The guest dashboard at `/dashboard` helps property managers read, filter, and publish guest reviews, track sentiment and infrastructure signals, use AI tools, and share a public review page for each property.
 
 **Live demo:** [https://flex-living-fawn.vercel.app/dashboard](https://flex-living-fawn.vercel.app/dashboard)
 
 ## Features
 
-- **Uganda landing page** — `/` shows a full-screen hero with destination and date search, 14 stays across 13 districts, the Flex promise, long-stay savings, corporate housing, guest stories, landlord offer and a newsletter form.
+- **Uganda landing page** — `/` shows a full-screen hero with destination and date search, 14 stays across 13 districts, Pearl Living promise, long-stay savings, corporate housing, guest stories, landlord offer and a newsletter form.
 - **New Uganda logo** — house mark with a golden pearl sun and a red band, across the header, icons and favicon.
 - **District search and filters** — pick a district in the hero, click a popular city, or filter the stay catalogue by district.
 

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pearl Living — Brand Kit Cover</title>
+    <meta
+      name="description"
+      content="Cover sheet for the Pearl Living brand and marketing kit, for review."
+    />
+    <link rel="icon" href="/logo-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pearl: #fbf6ea;
+        --paper: #fffdf7;
+        --ink: #14110c;
+        --ink-soft: #3c3324;
+        --muted: #8a7d5e;
+        --line: #e6dcc4;
+        --gold: #e0a800;
+        --gold-bright: #fcdc04;
+        --red: #d90000;
+        --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --text: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #0c0a07;
+      }
+      body {
+        font-family: var(--text);
+        color: var(--pearl);
+        -webkit-font-smoothing: antialiased;
+        padding: 32px 20px 44px;
+      }
+      .sheet {
+        position: relative;
+        overflow: hidden;
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        aspect-ratio: 16 / 10;
+        background: var(--ink);
+        border-radius: 28px;
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+        display: flex;
+        flex-direction: column;
+        padding: 54px 62px 46px;
+      }
+      .sheet::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(760px 480px at 88% 8%, rgba(252, 220, 4, 0.26), transparent 62%),
+          radial-gradient(660px 520px at 4% 100%, rgba(217, 0, 0, 0.34), transparent 60%);
+        pointer-events: none;
+      }
+      .flag {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 12px;
+        display: flex;
+      }
+      .flag i {
+        flex: 1;
+      }
+      .flag i:nth-child(1) {
+        background: var(--ink);
+      }
+      .flag i:nth-child(2) {
+        background: var(--gold-bright);
+      }
+      .flag i:nth-child(3) {
+        background: var(--red);
+      }
+      .top,
+      .body,
+      .foot {
+        position: relative;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .kicker {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold-bright);
+      }
+      .meta {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(251, 246, 234, 0.55);
+      }
+      .body {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+        align-items: center;
+        padding: 26px 0;
+      }
+      h1 {
+        margin: 0 0 20px;
+        font-family: var(--display);
+        font-weight: 600;
+        font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--gold-bright);
+      }
+      .lead {
+        margin: 0 0 26px;
+        max-width: 44ch;
+        font-size: 1.02rem;
+        line-height: 1.55;
+        color: rgba(251, 246, 234, 0.76);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(251, 246, 234, 0.24);
+        font-size: 0.74rem;
+        font-weight: 600;
+      }
+      .chip::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--gold-bright);
+      }
+      .card {
+        justify-self: center;
+        width: min(320px, 100%);
+        border-radius: 32px;
+        background: var(--pearl);
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 40px 28px 34px;
+        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.45);
+      }
+      .card img {
+        width: 56%;
+        max-width: 170px;
+        margin-bottom: 20px;
+      }
+      .card__name {
+        font-family: var(--display);
+        font-size: 2.3rem;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1;
+      }
+      .card__name i {
+        font-style: normal;
+        color: var(--red);
+      }
+      .card__tag {
+        margin-top: 9px;
+        font-size: 0.58rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(251, 246, 234, 0.16);
+      }
+      .swatches {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .swatches span {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        border: 1px solid rgba(251, 246, 234, 0.28);
+      }
+      .foot__text {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(251, 246, 234, 0.55);
+      }
+      .back {
+        display: block;
+        width: min(1180px, 100%);
+        margin: 18px auto 0;
+        text-align: right;
+        color: rgba(251, 246, 234, 0.65);
+        font-size: 0.8rem;
+        text-decoration: none;
+      }
+      .back:hover {
+        color: var(--gold-bright);
+      }
+      @media (max-width: 860px) {
+        .sheet {
+          aspect-ratio: auto;
+          padding: 38px 26px 32px;
+        }
+        .body {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        .top {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .foot {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+        body {
+          background: var(--ink);
+          padding: 0;
+        }
+        .sheet {
+          width: 100%;
+          height: 100vh;
+          aspect-ratio: auto;
+          border-radius: 0;
+          box-shadow: none;
+        }
+        .back {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet" aria-label="Pearl Living brand kit cover">
+      <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
+
+      <header class="top">
+        <p class="kicker">Brand &amp; marketing kit · 2026</p>
+        <span class="meta">Version 1.0 · Uganda</span>
+      </header>
+
+      <div class="body">
+        <div>
+          <h1>Stay a night,<br />a month, or <em>a life.</em></h1>
+          <p class="lead">
+            Pearl Living is the warm, reliable home base for travellers, teams and long-stay guests across
+            Uganda. One brand, 13 districts, ready from the moment you land.
+          </p>
+          <div class="chips">
+            <span class="chip">Hand-picked homes</span>
+            <span class="chip">Self check-in</span>
+            <span class="chip">Backup power</span>
+            <span class="chip">24/7 local team</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="/logo-mark.svg" alt="Pearl Living logo mark" />
+          <span class="card__name">Pearl Living<i>.</i></span>
+          <span class="card__tag">Stays in the Pearl of Africa</span>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <div class="swatches" aria-label="Brand colours: pearl cream, flag black, golden yellow, bright gold, red">
+          <span style="background: #fbf6ea"></span>
+          <span style="background: #14110c"></span>
+          <span style="background: #e0a800"></span>
+          <span style="background: #fcdc04"></span>
+          <span style="background: #d90000"></span>
+        </div>
+        <span class="foot__text">Logo · Colour · Type · Marketing · Voice</span>
+      </footer>
+    </main>
+    <a class="back" href="/brand-kit.html">Open the full brand &amp; marketing kit →</a>
+  </body>
+</html>
