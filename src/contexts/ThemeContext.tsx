@@ -39,7 +39,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     // Update meta theme-color for mobile browsers
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', theme === 'dark' ? '#1e293b' : '#ffffff');
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#12100c' : '#14110c');
     }
   }, [theme]);
 

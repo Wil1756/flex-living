@@ -44,11 +44,9 @@ const Dashboard: React.FC = () => {
     );
 
     const scan = () => {
+      // Re-observing is safe and keeps StrictMode remounts and new cards working.
       root.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach((el) => {
-        if (!el.hasAttribute('data-reveal-observed')) {
-          el.setAttribute('data-reveal-observed', 'true');
-          observer.observe(el);
-        }
+        observer.observe(el);
       });
     };
 

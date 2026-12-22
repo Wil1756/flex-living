@@ -1,63 +1,67 @@
-/* Flex Living design tokens */
+/* The Flex Uganda design tokens: pearl cream, flag black, golden yellow and red */
 :root {
   /* Light theme */
-  --primary-color: #0e7c6b;
-  --primary-hover: #0a6154;
-  --primary-soft: #e3f4f0;
-  --secondary-color: #5b6b68;
-  --success-color: #1f8a5b;
-  --warning-color: #c97a12;
-  --error-color: #c2413a;
-  --background-color: #f5f8f7;
+  --primary-color: #14110c;
+  --primary-hover: #2a241a;
+  --primary-soft: #fff4c2;
+  --accent-color: #fcdc04;
+  --accent-strong: #cf0a0a;
+  --secondary-color: #625a4e;
+  --success-color: #1f7a4d;
+  --warning-color: #b8860b;
+  --error-color: #cf0a0a;
+  --background-color: #fbf6ea;
   --surface-color: #ffffff;
-  --surface-muted: #f0f5f3;
-  --border-color: #e0e8e5;
-  --border-strong: #cbd8d3;
-  --text-primary: #14201e;
-  --text-secondary: #56635f;
-  --text-muted: #8a9692;
-  --shadow-sm: 0 1px 2px 0 rgb(20 32 30 / 0.04);
-  --shadow-md: 0 6px 16px -6px rgb(20 32 30 / 0.12), 0 2px 4px -2px rgb(20 32 30 / 0.06);
-  --shadow-lg: 0 18px 40px -18px rgb(20 32 30 / 0.22);
+  --surface-muted: #f5eedc;
+  --border-color: #e8ddc5;
+  --border-strong: #d6c7a6;
+  --text-primary: #1f1a13;
+  --text-secondary: #625a4e;
+  --text-muted: #978c79;
+  --shadow-sm: 0 1px 2px 0 rgb(20 17 12 / 0.05);
+  --shadow-md: 0 6px 16px -6px rgb(20 17 12 / 0.12), 0 2px 4px -2px rgb(20 17 12 / 0.06);
+  --shadow-lg: 0 18px 40px -18px rgb(20 17 12 / 0.22);
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
-  --focus-ring: 0 0 0 3px rgb(39 78 75 / 0.28);
+  --focus-ring: 0 0 0 3px rgb(207 10 10 / 0.25);
 
   /* Rating scale colors */
-  --rating-excellent: #1f8a5b;
+  --rating-excellent: #1f7a4d;
   --rating-good: #3f9d6f;
-  --rating-average: #c97a12;
-  --rating-poor: #c2413a;
-  --rating-very-poor: #9f2f29;
+  --rating-average: #b8860b;
+  --rating-poor: #cf0a0a;
+  --rating-very-poor: #9f0808;
 }
 
 [data-theme="dark"] {
-  --primary-color: #6fb3ab;
-  --primary-hover: #8cc7c0;
-  --primary-soft: #1c2f2d;
-  --secondary-color: #9aa8a4;
+  --primary-color: #fcdc04;
+  --primary-hover: #ffe64d;
+  --primary-soft: #2b2516;
+  --accent-color: #fcdc04;
+  --accent-strong: #ff6b5e;
+  --secondary-color: #b3a891;
   --success-color: #4cc38a;
   --warning-color: #e0a23c;
-  --error-color: #e5736c;
-  --background-color: #0d1514;
-  --surface-color: #14201e;
-  --surface-muted: #1a2927;
-  --border-color: #24332f;
-  --border-strong: #33453f;
-  --text-primary: #eef3f1;
-  --text-secondary: #a9b7b3;
-  --text-muted: #74827e;
+  --error-color: #ff6b5e;
+  --background-color: #12100c;
+  --surface-color: #1c1812;
+  --surface-muted: #262017;
+  --border-color: #332c20;
+  --border-strong: #4a4030;
+  --text-primary: #f7f1e3;
+  --text-secondary: #bcb29d;
+  --text-muted: #847963;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
   --shadow-md: 0 6px 16px -6px rgb(0 0 0 / 0.5);
   --shadow-lg: 0 18px 40px -18px rgb(0 0 0 / 0.6);
-  --focus-ring: 0 0 0 3px rgb(111 179 171 / 0.35);
+  --focus-ring: 0 0 0 3px rgb(252 220 4 / 0.35);
 
   --rating-excellent: #4cc38a;
   --rating-good: #63c79a;
   --rating-average: #e0a23c;
-  --rating-poor: #e5736c;
-  --rating-very-poor: #ef8a84;
+  --rating-poor: #ff6b5e;
+  --rating-very-poor: #ff8f85;
 }
 
 * {
@@ -155,11 +159,11 @@ a {
 
 .btn--primary {
   background-color: var(--primary-color);
-  color: #fff;
+  color: var(--background-color);
 }
 
 [data-theme="dark"] .btn--primary {
-  color: #0d1514;
+  color: #12100c;
 }
 
 .btn--primary:hover:not(:disabled) {

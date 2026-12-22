@@ -1,10 +1,14 @@
-# Flex Living — Uganda Guest Intelligence
+# The Flex Uganda — Stays & Guest Intelligence
 
-A guest reviews and reputation dashboard for top-rated Flex Living properties across Uganda. Property managers read, filter, and publish guest reviews, track sentiment and infrastructure signals, use AI tools to answer guest questions and draft replies, and share a clean public review page for each property.
+A booking site and guest reviews dashboard for hand-picked Flex Living stays across Uganda, in the colours of the Pearl of Africa: pearl cream, flag black, golden yellow and red. The public site at `/` follows the layout of [theflex.global](https://theflex.global/) and is localised for Uganda. The guest dashboard at `/dashboard` helps property managers read, filter, and publish guest reviews, track sentiment and infrastructure signals, use AI tools, and share a public review page for each property.
 
 **Live demo:** [https://flex-living-fawn.vercel.app/dashboard](https://flex-living-fawn.vercel.app/dashboard)
 
 ## Features
+
+- **Uganda landing page** — `/` shows a full-screen hero with destination and date search, 14 stays across 13 districts, the Flex promise, long-stay savings, corporate housing, guest stories, landlord offer and a newsletter form.
+- **New Uganda logo** — house mark with a golden pearl sun and a red band, across the header, icons and favicon.
+- **District search and filters** — pick a district in the hero, click a popular city, or filter the stay catalogue by district.
 
 - **Guest intelligence** — overall guest score, 6-week rating trend, most praised drivers, drivers that need attention, guest sentiment breakdown, and an AI-style summary.
 - **AI guest copilot** — ask questions about guest reviews in plain language (for example "What do guests say about Wi-Fi in Mbale?"). Answers quote real reviews.
@@ -39,7 +43,7 @@ npm install
 npm start
 ```
 
-Open [http://localhost:3000/dashboard](http://localhost:3000/dashboard).
+Open [http://localhost:3000/](http://localhost:3000/) for the landing page, or [http://localhost:3000/dashboard](http://localhost:3000/dashboard) for the guest dashboard.
 
 ## Build
 
@@ -50,6 +54,16 @@ npm run build
 The production build goes to `build/`. `vercel.json` rewrites all routes to `index.html` so deep links work on Vercel.
 
 Vercel runs `CI=true npm run build`, which turns warnings into errors. The project now builds cleanly with `CI=true`, so no Vercel environment override is needed.
+
+## Tests and CI checks
+
+```bash
+npm run lint
+npm run type-check
+npm run test:ci
+```
+
+GitHub Actions runs the same checks on every push to `main` and every pull request: `.github/workflows/ci.yml` installs from the lockfile, lints, type-checks, runs the Jest tests and builds with `CI=true`. Run all checks locally with `npm run ci`.
 
 ## Environment variables
 
@@ -72,11 +86,14 @@ Without a key, the app uses the built-in Ugandan sample reviews.
 ```
 src/
 ├── components/
+│   ├── Home/             # Uganda landing page (hero, stays, why, long stays, corporate, quotes, landlords)
 │   ├── Dashboard/        # Header, guest intelligence, AI copilot, property cards, filters, reviews
 │   ├── PropertyPage/     # Public review page for one property
-│   └── common/           # RatingDisplay, LoadingSpinner, ErrorMessage
+│   └── common/           # Logo, RatingDisplay, LoadingSpinner, ErrorMessage
 ├── contexts/             # ReviewsContext, ThemeContext
+├── data/                 # Uganda stay catalogue, districts and long-stay offers
 ├── services/             # Hostaway, API, Google, AI
+├── utils/                # Shared property id helper
 └── types/                # Review and filter types
 ```
 
