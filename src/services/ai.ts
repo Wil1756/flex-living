@@ -169,7 +169,7 @@ export function askGuestData(question: string, reviews: NormalizedReview[]): Gue
   const cityMatch = allCities.find((city) => lower.includes(city.toLowerCase()));
   const regionMatch = allRegions.find((region) => lower.includes(region.toLowerCase()));
   const themeMatch = THEME_KEYWORDS.find((theme) => theme.keywords.some((word) => lower.includes(word)) || lower.includes(theme.key.replace(/_/g, ' ')));
-  const wantsComplaints = /\b(problem|complaint|complain|issue|weak|bad|negative|attention|worst|risk|worry)\b/.test(lower);
+  const wantsComplaints = /\b(problems?|complaints?|complain\w*|issues?|weak|bad|negative|attention|worst|risk|worry)\b/.test(lower);
   const wantsPraise = /\b(best|praise|love|loved|positive|top|great|favourite|favorite|good)\b/.test(lower);
 
   let pool = reviews;

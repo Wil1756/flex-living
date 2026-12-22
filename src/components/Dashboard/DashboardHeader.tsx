@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { RefreshCw, Moon, Sun, MessageSquare, Eye, Building2, Star } from 'lucide-react';
 import { useReviews } from '../../contexts/ReviewsContext';
 import { useTheme } from '../../contexts/ThemeContext';
+import Logo from '../common/Logo';
 
 const DashboardHeader: React.FC = () => {
   const { fetchReviews, state } = useReviews();
@@ -28,11 +29,11 @@ const DashboardHeader: React.FC = () => {
     <header className="dashboard-header">
       <div className="dashboard-header__content">
         <div className="dashboard-header__title" data-reveal="fade">
-          <Link to="/dashboard" className="dashboard-header__logo-link" aria-label="Flex Living dashboard">
-            <img src="/theflexliving_logo.png" alt="Flex Living" className="dashboard-header__logo" />
+          <Link to="/" className="dashboard-header__logo-link" aria-label="The Flex Uganda home">
+            <Logo compact />
           </Link>
           <div>
-            <p className="dashboard-header__eyebrow">Uganda guest intelligence</p>
+            <p className="dashboard-header__eyebrow">The Flex Uganda · guest intelligence</p>
             <h1>Know your guest. Improve every stay.</h1>
             <p className="dashboard-header__subtitle">
               Reviews, sentiment, and infrastructure signals across your Ugandan properties.

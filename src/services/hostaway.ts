@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { HostawayApiResponse, HostawayReview, NormalizedReview } from '../types/review';
+import { propertyIdFromListing } from '../utils/property';
 
 // Hostaway API Configuration
 const HOSTAWAY_CONFIG = {
@@ -551,8 +552,7 @@ export class HostawayService {
   }
 
   private extractPropertyId(listingName: string): string {
-    // Simple hash-based approach for demo purposes
-    return listingName.toLowerCase().replace(/[^a-z0-9]/g, '-').slice(0, 20);
+    return propertyIdFromListing(listingName);
   }
 
   public async getReviews(): Promise<NormalizedReview[]> {
